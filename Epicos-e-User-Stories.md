@@ -104,17 +104,4 @@ Os requisitos funcionais considerados nesta etapa sao:
 | **US23** | Como **atendente da clinica**, eu quero **validar conflito de horarios no agendamento** para **evitar consultas duplicadas ou sobrepostas**. | 🔴 Alta |
 | **US24** | Como **atendente da clinica**, eu quero **consultar os agendamentos realizados** para **acompanhar a agenda de atendimento**. | 🟡 Media |
 
----
 
-## Epico 7 - Base Tecnica da API REST
-
-**Relacionado ao:** [RF07]
-
-### User Stories
-
-| ID | User Story | Criterio de Prioridade |
-|:--:|-----------|:----------------------:|
-| **US25** | Como **desenvolvedor**, eu quero **estruturar a API em padrao REST** para **garantir consistencia entre recursos e endpoints**. | 🔴 Alta |
-| **US26** | Como **desenvolvedor**, eu quero **armazenar os dados em memoria no MVP** para **acelerar a implementacao inicial**. | 🔴 Alta |
-| **US27** | Como **desenvolvedor**, eu quero **padronizar respostas e erros da API** para **facilitar integracao e testes**. | 🔴 Alta |
-| **US28** | Como **desenvolvedor**, eu quero **aplicar validacoes de entrada nos endpoints** para **proteger a API contra dados inconsistentes**. | 🔴 Alta |
