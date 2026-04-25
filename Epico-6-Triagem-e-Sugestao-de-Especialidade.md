@@ -13,7 +13,7 @@
 
 ## User story - US21
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
   - RN45. O registro de triagem exige `patientId` e `symptomIds`.
   - RN46. IDs de sintomas duplicados devem ser desconsiderados antes do calculo da triagem.
@@ -25,7 +25,7 @@
 
 ## User story - US22
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
   - RN49. A consulta de especialidade exige o envio de `symptomIds` em array nao vazio.
   - RN50. A especialidade sugerida e calculada pela soma dos pesos de severidade por especialidade.
@@ -37,7 +37,7 @@
 
 ## User story - US23
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
   - RN53. A prioridade da triagem corresponde a maior severidade entre os sintomas informados.
   - RN51. Os pesos de severidade usados no calculo sao: `LOW=1`, `MEDIUM=2`, `HIGH=3` e `CRITICAL=4`.
@@ -47,7 +47,7 @@
 
 ## User story - US24
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
   - RN54. O resultado da triagem deve armazenar a especialidade sugerida, a prioridade, os sintomas considerados e o usuario responsavel pelo registro.
 - Criterios de aceite

@@ -13,7 +13,7 @@
 
 ## User story - US25
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN55. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar agendamentos.
   - RN56. Para criar agendamento, os campos `patientId`, `doctorId` e `scheduledAt` sao obrigatorios.
   - RN57. O campo `scheduledAt` deve conter uma data valida.
@@ -29,7 +29,7 @@
 
 ## User story - US26
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN61. O campo `triageId` e opcional no agendamento.
   - RN64. Quando informado, o `triageId` deve pertencer ao mesmo paciente do agendamento.
   - RN65. Quando informado, o `triageId` exige que a especialidade sugerida na triagem seja igual a especialidade do medico.
@@ -39,7 +39,7 @@
 
 ## User story - US27
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN58. A data e hora do agendamento devem ser normalizadas para formato ISO antes da comparacao de conflito.
   - RN66. Nao e permitido criar dois agendamentos com status `SCHEDULED` para o mesmo medico no mesmo horario.
 - Criterios de aceite
@@ -48,7 +48,7 @@
 
 ## User story - US28
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN55. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar agendamentos.
 - Criterios de aceite
   - Dado usuario autorizado, quando consultar agenda, entao a API deve listar agendamentos conforme os filtros aplicados.

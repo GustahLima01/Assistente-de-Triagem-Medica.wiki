@@ -13,7 +13,7 @@
 
 ## User story - US01
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN01. A API deve expor rotas protegidas por autenticacao JWT, exceto login, health check e documentacao.
   - RN02. Requisicoes autenticadas devem enviar token no formato `Bearer`.
   - RN03. O sistema deve manter documentacao OpenAPI/Swagger publicada junto com a API.
@@ -23,7 +23,7 @@
 
 ## User story - US02
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN04. O armazenamento do MVP deve ser em memoria, com geracao sequencial de identificadores por colecao.
 - Criterios de aceite
   - Dado o ambiente do MVP, quando um recurso e criado, entao um ID sequencial valido e atribuido.
@@ -31,7 +31,7 @@
 
 ## User story - US03
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN05. Tokens invalidos, expirados ou associados a usuario inexistente ou inativo devem ser rejeitados.
   - RN06. Respostas de sucesso e erro devem seguir padrao unico em toda a API.
 - Criterios de aceite
@@ -40,7 +40,7 @@
 
 ## User story - US04
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN07. Cada endpoint aceita apenas os campos explicitamente permitidos para a operacao.
   - RN08. Campos obrigatorios ausentes, nulos ou vazios devem gerar erro de validacao.
   - RN09. Campos enumerados fora dos valores aceitos devem gerar erro de validacao.

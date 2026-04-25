@@ -13,7 +13,7 @@
 
 ## User story - US09
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
   - RN22. Para criar paciente, os campos `name`, `document`, `birthDate` e `phone` sao obrigatorios.
   - RN23. O campo `birthDate` deve conter uma data valida.
@@ -26,7 +26,7 @@
 
 ## User story - US10
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
 - Criterios de aceite
   - Dado usuario autorizado, quando consultar pacientes, entao a lista deve retornar os registros conforme filtro aplicado.
@@ -34,7 +34,7 @@
 
 ## User story - US11
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
   - RN23. O campo `birthDate` deve conter uma data valida.
   - RN24. O documento do paciente deve ser unico no sistema.
@@ -46,7 +46,7 @@
 
 ## User story - US12
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
   - RN27. A exclusao de paciente e logica: o paciente e marcado como inativo.
   - RN28. Paciente inativo nao pode ser usado para registrar nova triagem.

@@ -13,7 +13,7 @@
 
 ## User story - US13
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
   - RN31. Para criar sintoma, os campos `name`, `severity` e `specialty` sao obrigatorios.
   - RN32. As severidades permitidas para sintoma sao `LOW`, `MEDIUM`, `HIGH` e `CRITICAL`.
@@ -25,7 +25,7 @@
 
 ## User story - US14
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
 - Criterios de aceite
   - Dado usuario `ADMIN`, quando listar sintomas, entao a API deve retornar a base disponivel para triagem.
@@ -33,7 +33,7 @@
 
 ## User story - US15
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
   - RN32. As severidades permitidas para sintoma sao `LOW`, `MEDIUM`, `HIGH` e `CRITICAL`.
   - RN33. Cada sintoma deve estar associado a uma especialidade medica.
@@ -44,7 +44,7 @@
 
 ## User story - US16
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
   - RN35. A exclusao de sintoma e logica: o sintoma e marcado como inativo.
   - RN36. Sintoma inativo nao pode ser utilizado em consulta de especialidade nem no registro de triagem.

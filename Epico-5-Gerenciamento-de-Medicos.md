@@ -13,7 +13,7 @@
 
 ## User story - US17
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN37. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de medicos.
   - RN38. Para criar medico, os campos `name`, `crm` e `specialty` sao obrigatorios.
   - RN39. O CRM do medico deve ser unico no sistema.
@@ -24,7 +24,7 @@
 
 ## User story - US18
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN37. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de medicos.
 - Criterios de aceite
   - Dado usuario `ADMIN`, quando listar medicos, entao a API deve retornar profissionais disponiveis.
@@ -32,7 +32,7 @@
 
 ## User story - US19
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN37. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de medicos.
   - RN39. O CRM do medico deve ser unico no sistema.
   - RN40. Os campos `phone` e `email` sao opcionais.
@@ -42,7 +42,7 @@
 
 ## User story - US20
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN37. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de medicos.
   - RN41. A exclusao de medico e logica: o medico e marcado como inativo.
   - RN42. Medico inativo nao pode receber novo agendamento.

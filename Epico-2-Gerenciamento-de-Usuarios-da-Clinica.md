@@ -13,7 +13,7 @@
 
 ## User story - US05
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN12. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de usuarios.
   - RN13. Os perfis permitidos para usuario da clinica sao apenas `ADMIN`, `RECEPTIONIST` e `DOCTOR`.
   - RN14. Para criar usuario, os campos `name`, `email`, `password` e `role` sao obrigatorios.
@@ -26,7 +26,7 @@
 
 ## User story - US06
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN18. Usuario inativo nao pode autenticar no sistema.
   - RN19. Login exige `email` e `password` validos.
 - Criterios de aceite
@@ -35,7 +35,7 @@
 
 ## User story - US07
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN12. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de usuarios.
   - RN13. Os perfis permitidos para usuario da clinica sao apenas `ADMIN`, `RECEPTIONIST` e `DOCTOR`.
   - RN15. O e-mail do usuario deve ser unico no sistema.
@@ -47,7 +47,7 @@
 
 ## User story - US08
 
-- Regras de negocio por user story
+- Regras de negocio
   - RN12. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de usuarios.
   - RN20. A exclusao de usuario e logica: o usuario e marcado como inativo, sem remocao fisica do registro.
 - Criterios de aceite
