@@ -1,5 +1,3 @@
-# Epico 7 - Agendamento de Consulta Medica
-
 **Relacionado ao:** RF07  
 **Objetivo:** dar continuidade ao atendimento por meio de um agendamento aderente ao resultado da triagem e a disponibilidade medica.  
 **Dependencias para iniciar:** Epicos 1, 2, 3, 5 e 6.

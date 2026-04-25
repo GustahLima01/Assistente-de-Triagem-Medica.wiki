@@ -1,5 +1,3 @@
-# Epico 3 - Gerenciamento de Pacientes
-
 **Relacionado ao:** RF03  
 **Objetivo:** garantir o cadastro e a consulta de pacientes necessarios para iniciar a triagem e o agendamento.  
 **Dependencias para iniciar:** Epicos 1 e 2.

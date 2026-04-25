@@ -1,5 +1,3 @@
-# Epico 4 - Gerenciamento de Sintomas
-
 **Relacionado ao:** RF04  
 **Objetivo:** manter a base de sintomas necessaria para o calculo de prioridade e sugestao de especialidade.  
 **Dependencias para iniciar:** Epicos 1 e 2.

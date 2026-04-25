@@ -1,5 +1,3 @@
-# Requisitos Nao Funcionais
-
 ## Contexto
 
 Os requisitos nao funcionais definem qualidades esperadas do sistema para garantir operacao segura, confiavel, observavel e evolutiva.

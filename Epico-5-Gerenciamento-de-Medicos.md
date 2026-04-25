@@ -1,5 +1,3 @@
-# Epico 5 - Gerenciamento de Medicos
-
 **Relacionado ao:** RF05  
 **Objetivo:** disponibilizar medicos aptos para receber encaminhamentos e agendamentos conforme a especialidade necessaria.  
 **Dependencias para iniciar:** Epicos 1 e 2.

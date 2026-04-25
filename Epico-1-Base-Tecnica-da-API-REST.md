@@ -1,5 +1,3 @@
-# Epico 1 - Base Tecnica da API REST
-
 **Relacionado ao:** RF01  
 **Objetivo:** estabelecer a fundacao tecnica necessaria para a evolucao segura e consistente dos demais epicos.  
 **Dependencias para iniciar:** nenhuma.

@@ -1,5 +1,3 @@
-# Epico 2 - Gerenciamento de Usuarios da Clinica
-
 **Relacionado ao:** RF02  
 **Objetivo:** controlar acesso ao sistema e garantir que cada perfil utilize apenas as funcionalidades permitidas.  
 **Dependencias para iniciar:** Epico 1.

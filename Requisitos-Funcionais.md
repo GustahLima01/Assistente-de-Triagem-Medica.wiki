@@ -1,5 +1,3 @@
-# Requisitos Funcionais
-
 ## Contexto
 
 Os requisitos funcionais definem as capacidades de negocio que o MVP precisa entregar para suportar o fluxo de triagem e agendamento da clinica.

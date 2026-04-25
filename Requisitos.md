@@ -1,5 +1,3 @@
-# Requisitos
-
 ## Objetivo
 
 Centralizar os requisitos do produto em um ponto unico de consulta para facilitar rastreabilidade, refinamento e evolucao do backlog.

@@ -1,5 +1,3 @@
-# Epico 6 - Triagem e Sugestao de Especialidade
-
 **Relacionado ao:** RF06  
 **Objetivo:** registrar a triagem do paciente e gerar um encaminhamento inicial orientado por sintomas e nivel de prioridade.  
 **Dependencias para iniciar:** Epicos 1, 2, 3 e 4.
