@@ -34,24 +34,12 @@ Construir uma API REST com armazenamento em banco de dados em memoria para valid
 - Consulta de especialidade medica com base nos sintomas informados
 - Agendamento de consulta medica
 
-## Melhorias propostas pelo PO senior
+## Direcionadores do produto
 
-- Separar claramente cadastro administrativo de triagem clinica
-- Tratar triagem como jornada principal do produto, e nao apenas como CRUD
-- Diferenciar perfis de acesso e permissoes por tipo de usuario
-- Estruturar os sintomas com gravidade e especialidades associadas
-- Registrar a triagem como uma entidade propria
-- Retornar sugestao de especialidade com nivel de prioridade
-- Garantir validacao de disponibilidade no agendamento
-- Manter historico minimo de triagens e agendamentos
-
-## Premissas tecnicas do MVP
-
-- API em padrao REST
-- Persistencia em memoria
-- Validacoes de entrada em todos os endpoints
-- Padronizacao de respostas e erros
-- Sem integracao externa nesta primeira fase
+- Apoiar a triagem operacional sem caracterizar diagnostico medico
+- Priorizar fluxo de atendimento antes de expansoes administrativas
+- Garantir coerencia entre permissao, triagem e agendamento
+- Manter historico minimo para consulta e rastreabilidade
 
 ## Riscos e cuidados
 
