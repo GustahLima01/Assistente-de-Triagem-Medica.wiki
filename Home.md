@@ -25,6 +25,9 @@ O Assistente de Triagem Medica foi concebido para apoiar o atendimento inicial d
 
 ## Mapa da Wiki
 
+- [Requisitos](Requisitos)
+  - [Requisitos Funcionais](Requisitos-Funcionais)
+  - [Requisitos Nao Funcionais](Requisitos-Nao-Funcionais)
 - [Epicos e User Stories](Epicos-e-User-Stories)
 
 ## Objetivo da Wiki
