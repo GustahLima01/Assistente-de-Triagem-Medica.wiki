@@ -16,19 +16,19 @@ Com base nos requisitos funcionais identificados para o Assistente de Triagem Me
 
 ## Requisitos funcionais considerados
 
-- RF01 - Gerenciamento de usuarios da clinica
-- RF02 - Gerenciamento de pacientes
-- RF03 - Gerenciamento de medicos
+- RF01 - Base tecnica da API REST
+- RF02 - Gerenciamento de usuarios da clinica
+- RF03 - Gerenciamento de pacientes
 - RF04 - Gerenciamento de sintomas
-- RF05 - Triagem e sugestao de especialidade
-- RF06 - Agendamento de consulta medica
-- RF07 - Base tecnica da API REST
+- RF05 - Gerenciamento de medicos
+- RF06 - Triagem e sugestao de especialidade
+- RF07 - Agendamento de consulta medica
 
 ---
 
 ## Epico 1 - Base Tecnica da API REST
 
-**Relacionado ao:** RF07
+**Relacionado ao:** RF01
 
 **Objetivo:** estabelecer a fundacao tecnica necessaria para a evolucao segura e consistente dos demais epicos.
 
@@ -65,7 +65,7 @@ Com base nos requisitos funcionais identificados para o Assistente de Triagem Me
 
 ## Epico 2 - Gerenciamento de Usuarios da Clinica
 
-**Relacionado ao:** RF01
+**Relacionado ao:** RF02
 
 **Objetivo:** controlar acesso ao sistema e garantir que cada perfil utilize apenas as funcionalidades permitidas.
 
@@ -106,7 +106,7 @@ Com base nos requisitos funcionais identificados para o Assistente de Triagem Me
 
 ## Epico 3 - Gerenciamento de Pacientes
 
-**Relacionado ao:** RF02
+**Relacionado ao:** RF03
 
 **Objetivo:** garantir o cadastro e a consulta de pacientes necessarios para iniciar a triagem e o agendamento.
 
@@ -187,7 +187,7 @@ Com base nos requisitos funcionais identificados para o Assistente de Triagem Me
 
 ## Epico 5 - Gerenciamento de Medicos
 
-**Relacionado ao:** RF03
+**Relacionado ao:** RF05
 
 **Objetivo:** disponibilizar medicos aptos para receber encaminhamentos e agendamentos conforme a especialidade necessaria.
 
@@ -225,7 +225,7 @@ Com base nos requisitos funcionais identificados para o Assistente de Triagem Me
 
 ## Epico 6 - Triagem e Sugestao de Especialidade
 
-**Relacionado ao:** RF05
+**Relacionado ao:** RF06
 
 **Objetivo:** registrar a triagem do paciente e gerar um encaminhamento inicial orientado por sintomas e nivel de prioridade.
 
@@ -266,7 +266,7 @@ Com base nos requisitos funcionais identificados para o Assistente de Triagem Me
 
 ## Epico 7 - Agendamento de Consulta Medica
 
-**Relacionado ao:** RF06
+**Relacionado ao:** RF07
 
 **Objetivo:** dar continuidade ao atendimento por meio de um agendamento aderente ao resultado da triagem e a disponibilidade medica.
 
