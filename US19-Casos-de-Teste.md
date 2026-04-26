@@ -78,7 +78,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US1
 
 **Resultado esperado**
 
-Especificacao em aberto para comportamento.
+Rejeitar por sintoma inativo.
 
 **Leitura de negocio**
 
@@ -88,7 +88,7 @@ Este caso deixa visivel uma lacuna de especificacao e ajuda a orientar um refina
 
 - Dado que nao ha sintomas disponiveis para calcular prioridade
 - Quando a consulta e realizada
-- Entao a especificacao precisa ser esclarecida antes de concluir a decisao esperada
+- Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
