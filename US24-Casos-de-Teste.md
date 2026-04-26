@@ -1,12 +1,12 @@
-# US24 - Registrar o resultado consolidado da triagem
+# US24 - Consultar os agendamentos realizados
 
 ## Referencias
 
-- [Epico 6 - Triagem e Sugestao de Especialidade](Epico-6-Triagem-e-Sugestao-de-Especialidade)
+- [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)
 
 ## Visao geral
 
-Esta user story valida registrar o resultado consolidado da triagem com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida consultar os agendamentos realizados com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Persistir resultado consolidado da triagem
+### CT01 - Permitir consulta de agendamentos
 
 **Objetivo**
 
@@ -24,11 +24,10 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US2
 **Cenario resumido**
 
 - Perfil solicitante: ADMIN ou RECEPTIONIST
-- Resultado consolidado: Completo com especialidade prioridade sintomas e usuario
 
 **Resultado esperado**
 
-Persistir resultado consolidado da triagem.
+Permitir consulta de agendamentos.
 
 **Leitura de negocio**
 
@@ -36,11 +35,11 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado para triagens
-- Quando conclui o registro de triagem com especialidade sugerida, prioridade, sintomas considerados e usuario responsavel
-- Entao o sistema deve persistir o resultado consolidado
+- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+- Quando solicita a listagem ou consulta de agendamentos
+- Entao o sistema deve permitir a operacao
 
-### CT02 - Rejeitar por falta de permissao
+### CT02 - Rejeitar consulta
 
 **Objetivo**
 
@@ -49,11 +48,10 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US2
 **Cenario resumido**
 
 - Perfil solicitante: Outro
-- Resultado consolidado: Completo com especialidade prioridade sintomas e usuario
 
 **Resultado esperado**
 
-Rejeitar por falta de permissao.
+Rejeitar consulta.
 
 **Leitura de negocio**
 
@@ -62,12 +60,12 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 **Cenario em Gherkin**
 
 - Dado que o solicitante nao possui perfil autorizado
-- Quando tenta registrar o resultado consolidado da triagem
+- Quando solicita a listagem ou consulta de agendamentos
 - Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como registrar o resultado consolidado da triagem deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como consultar os agendamentos realizados deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

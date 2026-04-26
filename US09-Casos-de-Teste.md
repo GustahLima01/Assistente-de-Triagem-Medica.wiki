@@ -1,12 +1,12 @@
-# US09 - Cadastrar um paciente
+# US09 - Cadastrar sintomas
 
 ## Referencias
 
-- [Epico 3 - Gerenciamento de Pacientes](Epico-3-Gerenciamento-de-Pacientes)
+- [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)
 
 ## Visao geral
 
-Esta user story valida cadastrar um paciente com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida cadastrar sintomas com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Criar paciente convertendo opcionais vazios para null
+### CT01 - Criar sintoma
 
 **Objetivo**
 
@@ -23,15 +23,14 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US0
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Perfil solicitante: ADMIN
 - Campos obrigatorios: Completos
-- BirthDate: Valida
-- Documento: Unico
-- Opcionais email e notes: Vazios
+- Severidade: LOW MEDIUM HIGH CRITICAL
+- Especialidade: Informada
 
 **Resultado esperado**
 
-Criar paciente convertendo opcionais vazios para null.
+Criar sintoma.
 
 **Leitura de negocio**
 
@@ -39,9 +38,9 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado para pacientes
-- Quando informa campos obrigatorios completos, birthDate valida, documento unico e opcionais vazios
-- Entao o sistema deve criar o paciente convertendo campos opcionais vazios para null
+- Dado que o solicitante possui perfil ADMIN
+- Quando informa name, severity valida e specialty preenchida
+- Entao o sistema deve criar o sintoma
 
 ### CT02 - Rejeitar por falta de permissao
 
@@ -51,11 +50,10 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US0
 
 **Cenario resumido**
 
-- Perfil solicitante: Outro
+- Perfil solicitante: Nao ADMIN
 - Campos obrigatorios: Completos
-- BirthDate: Valida
-- Documento: Unico
-- Opcionais email e notes: Ausentes
+- Severidade: LOW MEDIUM HIGH CRITICAL
+- Especialidade: Informada
 
 **Resultado esperado**
 
@@ -67,8 +65,8 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante nao possui perfil ADMIN nem RECEPTIONIST
-- Quando tenta cadastrar um paciente
+- Dado que o solicitante nao possui perfil ADMIN
+- Quando tenta cadastrar um sintoma
 - Entao o sistema deve rejeitar a operacao
 
 ### CT03 - Rejeitar por obrigatoriedade
@@ -79,11 +77,10 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US0
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Perfil solicitante: ADMIN
 - Campos obrigatorios: Incompletos
-- BirthDate: Valida
-- Documento: Unico
-- Opcionais email e notes: Ausentes
+- Severidade: LOW MEDIUM HIGH CRITICAL
+- Especialidade: Informada
 
 **Resultado esperado**
 
@@ -95,11 +92,11 @@ Este caso preserva a qualidade cadastral e reduz falhas operacionais causadas po
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado
-- Quando envia cadastro sem todos os campos obrigatorios
+- Dado que o solicitante possui perfil ADMIN
+- Quando envia o cadastro sem todos os campos obrigatorios
 - Entao o sistema deve rejeitar a criacao
 
-### CT04 - Rejeitar por data invalida
+### CT04 - Rejeitar por severidade invalida
 
 **Objetivo**
 
@@ -107,15 +104,14 @@ Validar que o sistema executa corretamente o cenario previsto em ct04 para a US0
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Perfil solicitante: ADMIN
 - Campos obrigatorios: Completos
-- BirthDate: Invalida
-- Documento: Unico
-- Opcionais email e notes: Ausentes
+- Severidade: Fora do dominio
+- Especialidade: Informada
 
 **Resultado esperado**
 
-Rejeitar por data invalida.
+Rejeitar por severidade invalida.
 
 **Leitura de negocio**
 
@@ -123,11 +119,11 @@ Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado
-- Quando informa birthDate invalida
+- Dado que o solicitante possui perfil ADMIN
+- Quando informa severidade fora de LOW, MEDIUM, HIGH ou CRITICAL
 - Entao o sistema deve rejeitar a criacao
 
-### CT05 - Rejeitar por documento duplicado
+### CT05 - Rejeitar por falta de especialidade
 
 **Objetivo**
 
@@ -135,29 +131,28 @@ Validar que o sistema executa corretamente o cenario previsto em ct05 para a US0
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Perfil solicitante: ADMIN
 - Campos obrigatorios: Completos
-- BirthDate: Valida
-- Documento: Duplicado
-- Opcionais email e notes: Ausentes
+- Severidade: LOW MEDIUM HIGH CRITICAL
+- Especialidade: Ausente
 
 **Resultado esperado**
 
-Rejeitar por documento duplicado.
+Rejeitar por falta de especialidade.
 
 **Leitura de negocio**
 
-Este caso protege a integridade da base e evita conflitos de identificacao ou cadastro duplicado.
+Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado
-- Quando informa documento ja existente no sistema
+- Dado que o solicitante possui perfil ADMIN
+- Quando nao associa o sintoma a uma especialidade
 - Entao o sistema deve rejeitar a criacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como cadastrar um paciente deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como cadastrar sintomas deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

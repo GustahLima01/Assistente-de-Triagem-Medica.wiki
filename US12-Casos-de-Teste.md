@@ -1,12 +1,12 @@
-# US12 - Excluir ou inativar um paciente
+# US12 - Excluir ou inativar um sintoma
 
 ## Referencias
 
-- [Epico 3 - Gerenciamento de Pacientes](Epico-3-Gerenciamento-de-Pacientes)
+- [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)
 
 ## Visao geral
 
-Esta user story valida excluir ou inativar um paciente com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida excluir ou inativar um sintoma com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Marcar paciente como inativo e impedir novo uso em triagem e agendamento
+### CT01 - Marcar sintoma como inativo e impedir uso em consulta de especialidade e triagem
 
 **Objetivo**
 
@@ -23,11 +23,11 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Perfil solicitante: ADMIN
 
 **Resultado esperado**
 
-Marcar paciente como inativo e impedir novo uso em triagem e agendamento.
+Marcar sintoma como inativo e impedir uso em consulta de especialidade e triagem.
 
 **Leitura de negocio**
 
@@ -35,9 +35,9 @@ Este caso assegura que o sistema respeite o estado atual dos registros e impe?a 
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado para pacientes
-- Quando solicita a exclusao de um paciente
-- Entao o sistema deve inativar o paciente e impedir seu uso em novas triagens e novos agendamentos
+- Dado que o solicitante possui perfil ADMIN
+- Quando solicita a exclusao de um sintoma
+- Entao o sistema deve inativar o sintoma e impedir seu uso em consulta de especialidade e triagem
 
 ### CT02 - Rejeitar operacao
 
@@ -47,7 +47,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: Outro
+- Perfil solicitante: Nao ADMIN
 
 **Resultado esperado**
 
@@ -59,13 +59,13 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante nao possui perfil autorizado
-- Quando tenta excluir um paciente
+- Dado que o solicitante nao possui perfil ADMIN
+- Quando tenta excluir um sintoma
 - Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como excluir ou inativar um paciente deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como excluir ou inativar um sintoma deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

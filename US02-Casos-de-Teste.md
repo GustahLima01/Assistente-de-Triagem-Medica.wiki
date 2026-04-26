@@ -1,12 +1,12 @@
-# US02 - Armazenar os dados em memoria no MVP
+# US02 - Fazer login no sistema
 
 ## Referencias
 
-- [Epico 1 - Base Tecnica da API REST](Epico-1-Base-Tecnica-da-API-REST)
+- [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)
 
 ## Visao geral
 
-Esta user story valida armazenar os dados em memoria no mvp com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida fazer login no sistema com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Gerar proximo identificador sequencial da colecao
+### CT01 - Autenticar e conceder acesso
 
 **Objetivo**
 
@@ -23,12 +23,12 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US0
 
 **Cenario resumido**
 
-- Colecao alvo: Mesma colecao
-- Estado da colecao: Ja possui registros
+- Usuario: Ativo
+- Credenciais: Validas
 
 **Resultado esperado**
 
-Gerar proximo identificador sequencial da colecao.
+Autenticar e conceder acesso.
 
 **Leitura de negocio**
 
@@ -36,11 +36,11 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que uma colecao em memoria ja possui registros
-- Quando um novo registro e criado nessa colecao
-- Entao o sistema deve gerar o proximo identificador sequencial dessa mesma colecao
+- Dado que existe um usuario ativo
+- Quando ele informa email e password validos
+- Entao o sistema deve autenticar o usuario
 
-### CT02 - Iniciar sequencia da nova colecao de forma independente
+### CT02 - Rejeitar autenticacao (inativo)
 
 **Objetivo**
 
@@ -48,12 +48,12 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US0
 
 **Cenario resumido**
 
-- Colecao alvo: Colecao diferente
-- Estado da colecao: Primeira insercao
+- Usuario: Inativo
+- Credenciais: Validas
 
 **Resultado esperado**
 
-Iniciar sequencia da nova colecao de forma independente.
+Rejeitar autenticacao.
 
 **Leitura de negocio**
 
@@ -61,13 +61,38 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que uma colecao diferente ainda nao possui registros
-- Quando o primeiro registro e criado nela
-- Entao o sistema deve iniciar a sua propria sequencia de identificadores
+- Dado que existe um usuario inativo
+- Quando ele informa credenciais validas
+- Entao o sistema deve rejeitar a autenticacao
+
+### CT03 - Rejeitar autenticacao (ativo)
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct03 para a US02.
+
+**Cenario resumido**
+
+- Usuario: Ativo
+- Credenciais: Invalidas
+
+**Resultado esperado**
+
+Rejeitar autenticacao.
+
+**Leitura de negocio**
+
+Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+
+**Cenario em Gherkin**
+
+- Dado que existe um usuario ativo
+- Quando ele informa email ou password invalidos
+- Entao o sistema deve rejeitar a autenticacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como armazenar os dados em memoria no mvp deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como fazer login no sistema deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

@@ -1,12 +1,12 @@
-# US04 - Aplicar validacoes de entrada nos endpoints
+# US04 - Excluir ou inativar um usuario da clinica
 
 ## Referencias
 
-- [Epico 1 - Base Tecnica da API REST](Epico-1-Base-Tecnica-da-API-REST)
+- [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)
 
 ## Visao geral
 
-Esta user story valida aplicar validacoes de entrada nos endpoints com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida excluir ou inativar um usuario da clinica com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Aceitar payload
+### CT01 - Marcar usuario como inativo sem remocao fisica
 
 **Objetivo**
 
@@ -23,24 +23,23 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US0
 
 **Cenario resumido**
 
-- Campo permitido: Sim
-- Campo obrigatorio: Presente e preenchido
+- Perfil solicitante: ADMIN
 
 **Resultado esperado**
 
-Aceitar payload.
+Marcar usuario como inativo sem remocao fisica.
 
 **Leitura de negocio**
 
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+Este caso assegura que o sistema respeite o estado atual dos registros e impe?a uso indevido em fluxos posteriores.
 
 **Cenario em Gherkin**
 
-- Dado que o payload contem apenas campos permitidos
-- Quando todos os campos obrigatorios e formatos esperados sao atendidos
-- Entao a API deve aceitar a requisicao
+- Dado que o solicitante possui perfil ADMIN
+- Quando solicita a exclusao de um usuario
+- Entao o sistema deve realizar exclusao logica marcando o usuario como inativo
 
-### CT02 - Rejeitar por campo nao permitido
+### CT02 - Rejeitar operacao
 
 **Objetivo**
 
@@ -48,129 +47,25 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US0
 
 **Cenario resumido**
 
-- Campo permitido: Nao
-- Campo obrigatorio: Presente e preenchido
+- Perfil solicitante: Nao ADMIN
 
 **Resultado esperado**
 
-Rejeitar por campo nao permitido.
+Rejeitar operacao.
 
 **Leitura de negocio**
 
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos podem executar a operacao.
 
 **Cenario em Gherkin**
 
-- Dado que o payload contem campo nao permitido
-- Quando a requisicao e enviada
-- Entao a API deve rejeitar por validacao
-
-### CT03 - Rejeitar por obrigatoriedade
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct03 para a US04.
-
-**Cenario resumido**
-
-- Campo permitido: Sim
-- Campo obrigatorio: Ausente nulo ou vazio
-
-**Resultado esperado**
-
-Rejeitar por obrigatoriedade.
-
-**Leitura de negocio**
-
-Este caso preserva a qualidade cadastral e reduz falhas operacionais causadas por dados incompletos.
-
-**Cenario em Gherkin**
-
-- Dado que um campo obrigatorio esta ausente, nulo ou vazio
-- Quando a requisicao e enviada
-- Entao a API deve rejeitar por validacao
-
-### CT04 - Rejeitar por enumeracao invalida
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct04 para a US04.
-
-**Cenario resumido**
-
-- Campo permitido: Sim
-- Campo obrigatorio: Presente e preenchido
-- Campo enumerado: Fora do dominio
-
-**Resultado esperado**
-
-Rejeitar por enumeracao invalida.
-
-**Leitura de negocio**
-
-Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
-
-**Cenario em Gherkin**
-
-- Dado que um campo enumerado recebe valor fora do dominio aceito
-- Quando a requisicao e enviada
-- Entao a API deve rejeitar por validacao
-
-### CT05 - Rejeitar por array invalido
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct05 para a US04.
-
-**Cenario resumido**
-
-- Campo permitido: Sim
-- Campo obrigatorio: Presente e preenchido
-- Campo array: Vazio ou nao array
-
-**Resultado esperado**
-
-Rejeitar por array invalido.
-
-**Leitura de negocio**
-
-Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
-
-**Cenario em Gherkin**
-
-- Dado que um campo que exige array recebe valor vazio ou formato invalido
-- Quando a requisicao e enviada
-- Entao a API deve rejeitar por validacao
-
-### CT06 - Rejeitar por data invalida
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct06 para a US04.
-
-**Cenario resumido**
-
-- Campo permitido: Sim
-- Campo obrigatorio: Presente e preenchido
-- Campo data: Data invalida
-
-**Resultado esperado**
-
-Rejeitar por data invalida.
-
-**Leitura de negocio**
-
-Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
-
-**Cenario em Gherkin**
-
-- Dado que um campo de data recebe valor invalido
-- Quando a requisicao e enviada
-- Entao a API deve rejeitar por validacao
+- Dado que o solicitante nao possui perfil ADMIN
+- Quando tenta excluir um usuario
+- Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como aplicar validacoes de entrada nos endpoints deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como excluir ou inativar um usuario da clinica deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

@@ -1,12 +1,12 @@
-# US22 - Consultar a especialidade sugerida
+# US22 - Selecionar um medico compativel com a especialidade sugerida
 
 ## Referencias
 
-- [Epico 6 - Triagem e Sugestao de Especialidade](Epico-6-Triagem-e-Sugestao-de-Especialidade)
+- [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)
 
 ## Visao geral
 
-Esta user story valida consultar a especialidade sugerida com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida selecionar um medico compativel com a especialidade sugerida com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Retornar especialidade com maior soma de pesos
+### CT01 - Permitir selecao sem validar aderencia por triagem
 
 **Objetivo**
 
@@ -23,13 +23,11 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US2
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
-- symptomIds: Array nao vazio
-- Pontuacao por especialidade: Vencedor unico
+- triageId: Ausente
 
 **Resultado esperado**
 
-Retornar especialidade com maior soma de pesos.
+Permitir selecao sem validar aderencia por triagem.
 
 **Leitura de negocio**
 
@@ -37,11 +35,11 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado para triagens
-- Quando informa symptomIds validos cuja soma de pesos aponta uma especialidade unica
-- Entao o sistema deve retornar a especialidade com maior pontuacao
+- Dado que o agendamento nao informa triageId
+- Quando um medico e selecionado
+- Entao o sistema deve permitir a selecao sem validar aderencia pela triagem
 
-### CT02 - Rejeitar por falta de permissao
+### CT02 - Permitir selecao do medico
 
 **Objetivo**
 
@@ -49,25 +47,24 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US2
 
 **Cenario resumido**
 
-- Perfil solicitante: Outro
-- symptomIds: Array nao vazio
-- Pontuacao por especialidade: Vencedor unico
+- triageId: Informado do mesmo paciente
+- Especialidade do medico x triagem: Igual
 
 **Resultado esperado**
 
-Rejeitar por falta de permissao.
+Permitir selecao do medico.
 
 **Leitura de negocio**
 
-Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos podem executar a operacao.
+Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante nao possui perfil autorizado
-- Quando consulta a especialidade sugerida
-- Entao o sistema deve rejeitar a operacao
+- Dado que o agendamento informa triageId do mesmo paciente
+- Quando a especialidade sugerida na triagem coincide com a do medico
+- Entao o sistema deve permitir a selecao
 
-### CT03 - Rejeitar por symptomIds invalido
+### CT03 - Rejeitar por triagem pertencer a outro paciente
 
 **Objetivo**
 
@@ -75,24 +72,24 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US2
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
-- symptomIds: Ausente vazio ou nao array
+- triageId: Informado de outro paciente
+- Especialidade do medico x triagem: Igual
 
 **Resultado esperado**
 
-Rejeitar por symptomIds invalido.
+Rejeitar por triagem pertencer a outro paciente.
 
 **Leitura de negocio**
 
-Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
+Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado
-- Quando nao envia symptomIds em array nao vazio
-- Entao o sistema deve rejeitar a consulta
+- Dado que o agendamento informa triageId de outro paciente
+- Quando o medico e selecionado
+- Entao o sistema deve rejeitar a operacao
 
-### CT04 - Retornar especialidade vencedora pelo desempate alfabetico
+### CT04 - Rejeitar por especialidade divergente da triagem
 
 **Objetivo**
 
@@ -100,27 +97,26 @@ Validar que o sistema executa corretamente o cenario previsto em ct04 para a US2
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
-- symptomIds: Array nao vazio
-- Pontuacao por especialidade: Empate
+- triageId: Informado do mesmo paciente
+- Especialidade do medico x triagem: Diferente
 
 **Resultado esperado**
 
-Retornar especialidade vencedora pelo desempate alfabetico.
+Rejeitar por especialidade divergente da triagem.
 
 **Leitura de negocio**
 
-Este caso mostra que o sistema possui criterio objetivo de desempate, o que melhora previsibilidade e transparencia.
+Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil autorizado
-- Quando duas ou mais especialidades empatam na pontuacao total
-- Entao o sistema deve retornar a especialidade vencedora em ordem alfabetica
+- Dado que o agendamento informa triageId do mesmo paciente
+- Quando a especialidade do medico diverge da especialidade sugerida na triagem
+- Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como consultar a especialidade sugerida deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como selecionar um medico compativel com a especialidade sugerida deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

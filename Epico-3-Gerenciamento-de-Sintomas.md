@@ -1,17 +1,17 @@
-**Relacionado ao:** RF04  
+**Relacionado ao:** RF03  
 **Objetivo:** manter a base de sintomas necessaria para o calculo de prioridade e sugestao de especialidade.  
-**Dependencias para iniciar:** Epicos 1 e 2.
+**Dependencias para iniciar:** Epico 1.
 
 ## User Stories
 
 | ID | User Story | Prioridade |
 |:--:|---|:--:|
-| US13 | Como administrador da clinica, eu quero cadastrar sintomas para alimentar a base de triagem do sistema. | Alta |
-| US14 | Como administrador da clinica, eu quero listar e consultar sintomas cadastrados para manter a base de triagem utilizavel e confiavel. | Alta |
-| US15 | Como administrador da clinica, eu quero editar um sintoma para ajustar descricao, gravidade ou especialidade associada. | Media |
-| US16 | Como administrador da clinica, eu quero excluir ou inativar um sintoma para manter a base consistente. | Baixa |
+| US09 | Como administrador da clinica, eu quero cadastrar sintomas para alimentar a base de triagem do sistema. | Alta |
+| US10 | Como administrador da clinica, eu quero listar e consultar sintomas cadastrados para manter a base de triagem utilizavel e confiavel. | Alta |
+| US11 | Como administrador da clinica, eu quero editar um sintoma para ajustar descricao, gravidade ou especialidade associada. | Media |
+| US12 | Como administrador da clinica, eu quero excluir ou inativar um sintoma para manter a base consistente. | Baixa |
 
-## User story - US13
+## User story - US09
 
 - Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
@@ -23,7 +23,7 @@
   - Dado usuario `ADMIN`, quando cadastrar sintoma com severidade valida e especialidade definida, entao o registro deve ser criado.
   - Dado severidade fora do dominio permitido, quando cadastrar, entao a API deve rejeitar.
 
-## User story - US14
+## User story - US10
 
 - Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
@@ -31,7 +31,7 @@
   - Dado usuario `ADMIN`, quando listar sintomas, entao a API deve retornar a base disponivel para triagem.
   - Dado sintoma inexistente, quando consultar por ID, entao a API deve retornar nao encontrado.
 
-## User story - US15
+## User story - US11
 
 - Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.
@@ -42,7 +42,7 @@
   - Dado usuario `ADMIN`, quando editar sintoma com dados validos, entao alteracoes devem ser persistidas.
   - Dado tentativa de editar com severidade invalida, quando enviar requisicao, entao deve retornar erro de validacao.
 
-## User story - US16
+## User story - US12
 
 - Regras de negocio
   - RN30. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de sintomas.

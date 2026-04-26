@@ -1,12 +1,12 @@
-# US10 - Listar e consultar pacientes cadastrados
+# US10 - Listar e consultar sintomas cadastrados
 
 ## Referencias
 
-- [Epico 3 - Gerenciamento de Pacientes](Epico-3-Gerenciamento-de-Pacientes)
+- [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)
 
 ## Visao geral
 
-Esta user story valida listar e consultar pacientes cadastrados com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida listar e consultar sintomas cadastrados com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Permitir consulta de pacientes
+### CT01 - Permitir consulta de sintomas
 
 **Objetivo**
 
@@ -23,11 +23,11 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Perfil solicitante: ADMIN
 
 **Resultado esperado**
 
-Permitir consulta de pacientes.
+Permitir consulta de sintomas.
 
 **Leitura de negocio**
 
@@ -35,8 +35,8 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
-- Quando solicita a listagem ou consulta de pacientes
+- Dado que o solicitante possui perfil ADMIN
+- Quando solicita a listagem ou consulta de sintomas
 - Entao o sistema deve permitir a operacao
 
 ### CT02 - Rejeitar consulta
@@ -47,7 +47,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: Outro
+- Perfil solicitante: Nao ADMIN
 
 **Resultado esperado**
 
@@ -59,13 +59,13 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante nao possui perfil autorizado
-- Quando solicita a listagem ou consulta de pacientes
+- Dado que o solicitante nao possui perfil ADMIN
+- Quando solicita a listagem ou consulta de sintomas
 - Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como listar e consultar pacientes cadastrados deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como listar e consultar sintomas cadastrados deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

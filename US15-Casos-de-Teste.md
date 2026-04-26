@@ -1,12 +1,12 @@
-# US15 - Editar um sintoma
+# US15 - Editar um medico
 
 ## Referencias
 
-- [Epico 4 - Gerenciamento de Sintomas](Epico-4-Gerenciamento-de-Sintomas)
+- [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)
 
 ## Visao geral
 
-Esta user story valida editar um sintoma com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida editar um medico com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Atualizar sintoma
+### CT01 - Atualizar medico
 
 **Objetivo**
 
@@ -24,12 +24,11 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US1
 **Cenario resumido**
 
 - Perfil solicitante: ADMIN
-- Severidade: Valida
-- Especialidade: Informada
+- CRM: Unico ou nao alterado
 
 **Resultado esperado**
 
-Atualizar sintoma.
+Atualizar medico.
 
 **Leitura de negocio**
 
@@ -38,7 +37,7 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando atualiza o sintoma com severidade valida e especialidade informada
+- Quando atualiza um medico mantendo CRM unico
 - Entao o sistema deve salvar a alteracao
 
 ### CT02 - Rejeitar por falta de permissao
@@ -50,8 +49,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US1
 **Cenario resumido**
 
 - Perfil solicitante: Nao ADMIN
-- Severidade: Valida
-- Especialidade: Informada
+- CRM: Unico ou nao alterado
 
 **Resultado esperado**
 
@@ -64,10 +62,10 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 **Cenario em Gherkin**
 
 - Dado que o solicitante nao possui perfil ADMIN
-- Quando tenta editar um sintoma
+- Quando tenta editar um medico
 - Entao o sistema deve rejeitar a operacao
 
-### CT03 - Rejeitar por severidade invalida
+### CT03 - Rejeitar por CRM duplicado
 
 **Objetivo**
 
@@ -76,52 +74,25 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US1
 **Cenario resumido**
 
 - Perfil solicitante: ADMIN
-- Severidade: Invalida
-- Especialidade: Informada
+- CRM: Duplicado
 
 **Resultado esperado**
 
-Rejeitar por severidade invalida.
+Rejeitar por CRM duplicado.
 
 **Leitura de negocio**
 
-Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
+Este caso protege a integridade da base e evita conflitos de identificacao ou cadastro duplicado.
 
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando informa severidade invalida na edicao
-- Entao o sistema deve rejeitar a atualizacao
-
-### CT04 - Rejeitar por falta de especialidade
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct04 para a US15.
-
-**Cenario resumido**
-
-- Perfil solicitante: ADMIN
-- Severidade: Valida
-- Especialidade: Ausente
-
-**Resultado esperado**
-
-Rejeitar por falta de especialidade.
-
-**Leitura de negocio**
-
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
-
-**Cenario em Gherkin**
-
-- Dado que o solicitante possui perfil ADMIN
-- Quando remove a especialidade associada ao sintoma
+- Quando informa CRM ja utilizado por outro medico
 - Entao o sistema deve rejeitar a atualizacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como editar um sintoma deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como editar um medico deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

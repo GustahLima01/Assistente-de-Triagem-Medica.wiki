@@ -1,12 +1,12 @@
-# US20 - Excluir ou inativar um medico
+# US20 - Registrar o resultado consolidado da triagem
 
 ## Referencias
 
-- [Epico 5 - Gerenciamento de Medicos](Epico-5-Gerenciamento-de-Medicos)
+- [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)
 
 ## Visao geral
 
-Esta user story valida excluir ou inativar um medico com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida registrar o resultado consolidado da triagem com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Marcar medico como inativo e impedir novo agendamento
+### CT01 - Persistir resultado consolidado da triagem
 
 **Objetivo**
 
@@ -23,23 +23,24 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US2
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Resultado consolidado: Completo com especialidade prioridade sintomas e usuario
 
 **Resultado esperado**
 
-Marcar medico como inativo e impedir novo agendamento.
+Persistir resultado consolidado da triagem.
 
 **Leitura de negocio**
 
-Este caso assegura que o sistema respeite o estado atual dos registros e impe?a uso indevido em fluxos posteriores.
+Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil ADMIN
-- Quando solicita a exclusao de um medico
-- Entao o sistema deve inativar o medico e impedir novos agendamentos para ele
+- Dado que o solicitante possui perfil autorizado para triagens
+- Quando conclui o registro de triagem com especialidade sugerida, prioridade, sintomas considerados e usuario responsavel
+- Entao o sistema deve persistir o resultado consolidado
 
-### CT02 - Rejeitar operacao
+### CT02 - Rejeitar por falta de permissao
 
 **Objetivo**
 
@@ -47,11 +48,12 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US2
 
 **Cenario resumido**
 
-- Perfil solicitante: Nao ADMIN
+- Perfil solicitante: Outro
+- Resultado consolidado: Completo com especialidade prioridade sintomas e usuario
 
 **Resultado esperado**
 
-Rejeitar operacao.
+Rejeitar por falta de permissao.
 
 **Leitura de negocio**
 
@@ -59,13 +61,13 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante nao possui perfil ADMIN
-- Quando tenta excluir um medico
+- Dado que o solicitante nao possui perfil autorizado
+- Quando tenta registrar o resultado consolidado da triagem
 - Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como excluir ou inativar um medico deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como registrar o resultado consolidado da triagem deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

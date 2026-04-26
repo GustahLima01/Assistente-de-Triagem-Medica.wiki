@@ -1,17 +1,17 @@
-**Relacionado ao:** RF03  
+**Relacionado ao:** RF02  
 **Objetivo:** garantir o cadastro e a consulta de pacientes necessarios para iniciar a triagem e o agendamento.  
-**Dependencias para iniciar:** Epicos 1 e 2.
+**Dependencias para iniciar:** Epico 1.
 
 ## User Stories
 
 | ID | User Story | Prioridade |
 |:--:|---|:--:|
-| US09 | Como atendente da clinica, eu quero cadastrar um paciente para registrar seus dados no sistema. | Alta |
-| US10 | Como atendente da clinica, eu quero listar e consultar pacientes cadastrados para localizar rapidamente um paciente no momento da triagem. | Alta |
-| US11 | Como atendente da clinica, eu quero editar um paciente para corrigir ou atualizar informacoes cadastrais. | Media |
-| US12 | Como atendente da clinica, eu quero excluir ou inativar um paciente para manter a base organizada. | Baixa |
+| US05 | Como atendente da clinica, eu quero cadastrar um paciente para registrar seus dados no sistema. | Alta |
+| US06 | Como atendente da clinica, eu quero listar e consultar pacientes cadastrados para localizar rapidamente um paciente no momento da triagem. | Alta |
+| US07 | Como atendente da clinica, eu quero editar um paciente para corrigir ou atualizar informacoes cadastrais. | Media |
+| US08 | Como atendente da clinica, eu quero excluir ou inativar um paciente para manter a base organizada. | Baixa |
 
-## User story - US09
+## User story - US05
 
 - Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
@@ -24,7 +24,7 @@
   - Dado usuario autorizado, quando cadastrar paciente com campos obrigatorios validos, entao o registro deve ser criado.
   - Dado documento ja cadastrado, quando tentar novo cadastro, entao a API deve rejeitar por duplicidade.
 
-## User story - US10
+## User story - US06
 
 - Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
@@ -32,7 +32,7 @@
   - Dado usuario autorizado, quando consultar pacientes, entao a lista deve retornar os registros conforme filtro aplicado.
   - Dado paciente inexistente, quando consultar por identificador, entao a API deve retornar nao encontrado.
 
-## User story - US11
+## User story - US07
 
 - Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.
@@ -44,7 +44,7 @@
   - Dado usuario autorizado, quando atualizar paciente com dados validos, entao as alteracoes devem ser persistidas.
   - Dado data de nascimento invalida, quando atualizar, entao a API deve retornar erro de validacao.
 
-## User story - US12
+## User story - US08
 
 - Regras de negocio
   - RN21. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar o gerenciamento de pacientes.

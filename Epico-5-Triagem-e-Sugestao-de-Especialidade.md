@@ -1,17 +1,17 @@
-**Relacionado ao:** RF06  
+**Relacionado ao:** RF05  
 **Objetivo:** registrar a triagem do paciente e gerar um encaminhamento inicial orientado por sintomas e nivel de prioridade.  
-**Dependencias para iniciar:** Epicos 1, 2, 3 e 4.
+**Dependencias para iniciar:** Epicos 1, 2 e 3.
 
 ## User Stories
 
 | ID | User Story | Prioridade |
 |:--:|---|:--:|
-| US21 | Como atendente da clinica, eu quero registrar os sintomas informados por um paciente para iniciar a triagem. | Alta |
-| US22 | Como atendente da clinica, eu quero consultar a especialidade sugerida com base nos sintomas registrados para orientar o encaminhamento inicial. | Alta |
-| US23 | Como atendente da clinica, eu quero visualizar a prioridade calculada da triagem para identificar o nivel de urgencia do atendimento. | Alta |
-| US24 | Como atendente da clinica, eu quero registrar o resultado consolidado da triagem para manter historico do encaminhamento realizado. | Media |
+| US17 | Como atendente da clinica, eu quero registrar os sintomas informados por um paciente para iniciar a triagem. | Alta |
+| US18 | Como atendente da clinica, eu quero consultar a especialidade sugerida com base nos sintomas registrados para orientar o encaminhamento inicial. | Alta |
+| US19 | Como atendente da clinica, eu quero visualizar a prioridade calculada da triagem para identificar o nivel de urgencia do atendimento. | Alta |
+| US20 | Como atendente da clinica, eu quero registrar o resultado consolidado da triagem para manter historico do encaminhamento realizado. | Media |
 
-## User story - US21
+## User story - US17
 
 - Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
@@ -23,7 +23,7 @@
   - Dado usuario autorizado, quando registrar triagem com `patientId` valido e `symptomIds` ativos, entao a triagem deve ser criada.
   - Dado paciente inativo ou sintoma inativo, quando tentar registrar triagem, entao a API deve rejeitar.
 
-## User story - US22
+## User story - US18
 
 - Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
@@ -35,7 +35,7 @@
   - Dado lista valida de sintomas, quando consultar especialidade, entao a API deve retornar especialidade sugerida calculada.
   - Dado empate de pontuacao entre especialidades, quando calcular, entao o desempate deve seguir ordem alfabetica.
 
-## User story - US23
+## User story - US19
 
 - Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.
@@ -45,7 +45,7 @@
   - Dado triagem com sintomas validos, quando calcular prioridade, entao a prioridade deve corresponder a maior severidade encontrada.
   - Dado sintomas com severidades distintas, quando calcular, entao os pesos definidos devem ser respeitados.
 
-## User story - US24
+## User story - US20
 
 - Regras de negocio
   - RN44. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar triagens.

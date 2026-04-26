@@ -1,12 +1,12 @@
-# US03 - Padronizar respostas e erros da API
+# US03 - Editar um usuario da clinica
 
 ## Referencias
 
-- [Epico 1 - Base Tecnica da API REST](Epico-1-Base-Tecnica-da-API-REST)
+- [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)
 
 ## Visao geral
 
-Esta user story valida padronizar respostas e erros da api com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida editar um usuario da clinica com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Processar requisicao e responder no padrao unico
+### CT01 - Atualizar dados com email normalizado e senha em hash se alterada
 
 **Objetivo**
 
@@ -23,11 +23,13 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US0
 
 **Cenario resumido**
 
-- Token: Valido
+- Perfil solicitante: ADMIN
+- Role informado: Permitido
+- Email: Unico
 
 **Resultado esperado**
 
-Processar requisicao e responder no padrao unico.
+Atualizar dados com email normalizado e senha em hash se alterada.
 
 **Leitura de negocio**
 
@@ -35,11 +37,11 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que o cliente envia um token valido
-- Quando acessa um endpoint protegido
-- Entao a API deve processar a requisicao e responder no padrao unico definido
+- Dado que o solicitante possui perfil ADMIN
+- Quando atualiza um usuario com role permitido e email unico
+- Entao o sistema deve salvar os dados com email normalizado e senha em hash se houver alteracao
 
-### CT02 - Rejeitar no padrao unico de erro (invalido)
+### CT02 - Rejeitar por falta de permissao
 
 **Objetivo**
 
@@ -47,23 +49,25 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US0
 
 **Cenario resumido**
 
-- Token: Invalido
+- Perfil solicitante: Nao ADMIN
+- Role informado: Permitido
+- Email: Unico
 
 **Resultado esperado**
 
-Rejeitar no padrao unico de erro.
+Rejeitar por falta de permissao.
 
 **Leitura de negocio**
 
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos podem executar a operacao.
 
 **Cenario em Gherkin**
 
-- Dado que o cliente envia um token invalido
-- Quando acessa um endpoint protegido
-- Entao a API deve rejeitar a requisicao usando o padrao unico de erro
+- Dado que o solicitante nao possui perfil ADMIN
+- Quando tenta editar um usuario
+- Entao o sistema deve rejeitar a operacao
 
-### CT03 - Rejeitar no padrao unico de erro (expirado)
+### CT03 - Rejeitar por role invalido
 
 **Objetivo**
 
@@ -71,23 +75,25 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US0
 
 **Cenario resumido**
 
-- Token: Expirado
+- Perfil solicitante: ADMIN
+- Role informado: Nao permitido
+- Email: Unico
 
 **Resultado esperado**
 
-Rejeitar no padrao unico de erro.
+Rejeitar por role invalido.
 
 **Leitura de negocio**
 
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
 
 **Cenario em Gherkin**
 
-- Dado que o cliente envia um token expirado
-- Quando acessa um endpoint protegido
-- Entao a API deve rejeitar a requisicao usando o padrao unico de erro
+- Dado que o solicitante possui perfil ADMIN
+- Quando informa um role nao permitido na edicao
+- Entao o sistema deve rejeitar a atualizacao
 
-### CT04 - Rejeitar no padrao unico de erro (usuario inexistente ou inativo)
+### CT04 - Rejeitar por email duplicado
 
 **Objetivo**
 
@@ -95,25 +101,27 @@ Validar que o sistema executa corretamente o cenario previsto em ct04 para a US0
 
 **Cenario resumido**
 
-- Token: Usuario inexistente ou inativo
+- Perfil solicitante: ADMIN
+- Role informado: Permitido
+- Email: Duplicado
 
 **Resultado esperado**
 
-Rejeitar no padrao unico de erro.
+Rejeitar por email duplicado.
 
 **Leitura de negocio**
 
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+Este caso protege a integridade da base e evita conflitos de identificacao ou cadastro duplicado.
 
 **Cenario em Gherkin**
 
-- Dado que o cliente envia um token associado a usuario inexistente ou inativo
-- Quando acessa um endpoint protegido
-- Entao a API deve rejeitar a requisicao usando o padrao unico de erro
+- Dado que o solicitante possui perfil ADMIN
+- Quando informa um email ja utilizado por outro usuario
+- Entao o sistema deve rejeitar a atualizacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como padronizar respostas e erros da api deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como editar um usuario da clinica deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

@@ -1,17 +1,17 @@
-**Relacionado ao:** RF07  
+**Relacionado ao:** RF06  
 **Objetivo:** dar continuidade ao atendimento por meio de um agendamento aderente ao resultado da triagem e a disponibilidade medica.  
-**Dependencias para iniciar:** Epicos 1, 2, 3, 5 e 6.
+**Dependencias para iniciar:** Epicos 1, 2, 4 e 5.
 
 ## User Stories
 
 | ID | User Story | Prioridade |
 |:--:|---|:--:|
-| US25 | Como atendente da clinica, eu quero agendar uma consulta para o paciente para dar continuidade ao atendimento apos a triagem. | Alta |
-| US26 | Como atendente da clinica, eu quero selecionar um medico compativel com a especialidade sugerida para garantir aderencia ao encaminhamento. | Alta |
-| US27 | Como atendente da clinica, eu quero validar conflito de horarios no agendamento para evitar consultas duplicadas ou sobrepostas. | Alta |
-| US28 | Como atendente da clinica, eu quero consultar os agendamentos realizados para acompanhar a agenda de atendimento. | Media |
+| US21 | Como atendente da clinica, eu quero agendar uma consulta para o paciente para dar continuidade ao atendimento apos a triagem. | Alta |
+| US22 | Como atendente da clinica, eu quero selecionar um medico compativel com a especialidade sugerida para garantir aderencia ao encaminhamento. | Alta |
+| US23 | Como atendente da clinica, eu quero validar conflito de horarios no agendamento para evitar consultas duplicadas ou sobrepostas. | Alta |
+| US24 | Como atendente da clinica, eu quero consultar os agendamentos realizados para acompanhar a agenda de atendimento. | Media |
 
-## User story - US25
+## User story - US21
 
 - Regras de negocio
   - RN55. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar agendamentos.
@@ -27,7 +27,7 @@
   - Dado usuario autorizado, quando criar agendamento com paciente e medico ativos, entao o status inicial deve ser `SCHEDULED`.
   - Dado paciente ou medico inativo, quando tentar agendar, entao a API deve rejeitar.
 
-## User story - US26
+## User story - US22
 
 - Regras de negocio
   - RN61. O campo `triageId` e opcional no agendamento.
@@ -37,7 +37,7 @@
   - Dado `triageId` informado, quando criar agendamento, entao a triagem deve pertencer ao mesmo paciente informado.
   - Dado `triageId` informado e especialidade divergente, quando validar agendamento, entao a API deve rejeitar.
 
-## User story - US27
+## User story - US23
 
 - Regras de negocio
   - RN58. A data e hora do agendamento devem ser normalizadas para formato ISO antes da comparacao de conflito.
@@ -46,7 +46,7 @@
   - Dado medico com agendamento `SCHEDULED` no mesmo horario, quando tentar novo agendamento, entao a API deve rejeitar por conflito.
   - Dado novo horario sem conflito, quando validar, entao o agendamento deve ser permitido.
 
-## User story - US28
+## User story - US24
 
 - Regras de negocio
   - RN55. Apenas usuarios com perfil `ADMIN` ou `RECEPTIONIST` podem acessar agendamentos.

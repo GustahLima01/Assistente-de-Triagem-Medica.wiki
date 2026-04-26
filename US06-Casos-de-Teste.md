@@ -1,12 +1,12 @@
-# US06 - Fazer login no sistema
+# US06 - Listar e consultar pacientes cadastrados
 
 ## Referencias
 
-- [Epico 2 - Gerenciamento de Usuarios da Clinica](Epico-2-Gerenciamento-de-Usuarios-da-Clinica)
+- [Epico 2 - Gerenciamento de Pacientes](Epico-2-Gerenciamento-de-Pacientes)
 
 ## Visao geral
 
-Esta user story valida fazer login no sistema com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida listar e consultar pacientes cadastrados com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Autenticar e conceder acesso
+### CT01 - Permitir consulta de pacientes
 
 **Objetivo**
 
@@ -23,12 +23,11 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US0
 
 **Cenario resumido**
 
-- Usuario: Ativo
-- Credenciais: Validas
+- Perfil solicitante: ADMIN ou RECEPTIONIST
 
 **Resultado esperado**
 
-Autenticar e conceder acesso.
+Permitir consulta de pacientes.
 
 **Leitura de negocio**
 
@@ -36,11 +35,11 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que existe um usuario ativo
-- Quando ele informa email e password validos
-- Entao o sistema deve autenticar o usuario
+- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+- Quando solicita a listagem ou consulta de pacientes
+- Entao o sistema deve permitir a operacao
 
-### CT02 - Rejeitar autenticacao (inativo)
+### CT02 - Rejeitar consulta
 
 **Objetivo**
 
@@ -48,51 +47,25 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US0
 
 **Cenario resumido**
 
-- Usuario: Inativo
-- Credenciais: Validas
+- Perfil solicitante: Outro
 
 **Resultado esperado**
 
-Rejeitar autenticacao.
+Rejeitar consulta.
 
 **Leitura de negocio**
 
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
+Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos podem executar a operacao.
 
 **Cenario em Gherkin**
 
-- Dado que existe um usuario inativo
-- Quando ele informa credenciais validas
-- Entao o sistema deve rejeitar a autenticacao
-
-### CT03 - Rejeitar autenticacao (ativo)
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct03 para a US06.
-
-**Cenario resumido**
-
-- Usuario: Ativo
-- Credenciais: Invalidas
-
-**Resultado esperado**
-
-Rejeitar autenticacao.
-
-**Leitura de negocio**
-
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
-
-**Cenario em Gherkin**
-
-- Dado que existe um usuario ativo
-- Quando ele informa email ou password invalidos
-- Entao o sistema deve rejeitar a autenticacao
+- Dado que o solicitante nao possui perfil autorizado
+- Quando solicita a listagem ou consulta de pacientes
+- Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como fazer login no sistema deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como listar e consultar pacientes cadastrados deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

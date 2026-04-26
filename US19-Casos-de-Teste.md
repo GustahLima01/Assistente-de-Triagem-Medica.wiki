@@ -1,12 +1,12 @@
-# US19 - Editar um medico
+# US19 - Visualizar a prioridade calculada da triagem
 
 ## Referencias
 
-- [Epico 5 - Gerenciamento de Medicos](Epico-5-Gerenciamento-de-Medicos)
+- [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)
 
 ## Visao geral
 
-Esta user story valida editar um medico com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida visualizar a prioridade calculada da triagem com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Atualizar medico
+### CT01 - Retornar a maior severidade entre os sintomas informados
 
 **Objetivo**
 
@@ -23,12 +23,12 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN
-- CRM: Unico ou nao alterado
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Sintomas informados: Com severidades validas
 
 **Resultado esperado**
 
-Atualizar medico.
+Retornar a maior severidade entre os sintomas informados.
 
 **Leitura de negocio**
 
@@ -36,9 +36,9 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil ADMIN
-- Quando atualiza um medico mantendo CRM unico
-- Entao o sistema deve salvar a alteracao
+- Dado que o solicitante possui perfil autorizado para triagens
+- Quando consulta a prioridade calculada a partir de sintomas validos
+- Entao o sistema deve retornar a maior severidade entre os sintomas informados
 
 ### CT02 - Rejeitar por falta de permissao
 
@@ -48,8 +48,8 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: Nao ADMIN
-- CRM: Unico ou nao alterado
+- Perfil solicitante: Outro
+- Sintomas informados: Com severidades validas
 
 **Resultado esperado**
 
@@ -61,11 +61,11 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante nao possui perfil ADMIN
-- Quando tenta editar um medico
+- Dado que o solicitante nao possui perfil autorizado
+- Quando consulta a prioridade da triagem
 - Entao o sistema deve rejeitar a operacao
 
-### CT03 - Rejeitar por CRM duplicado
+### CT03 - Especificacao em aberto para comportamento
 
 **Objetivo**
 
@@ -73,26 +73,26 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US1
 
 **Cenario resumido**
 
-- Perfil solicitante: ADMIN
-- CRM: Duplicado
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Sintomas informados: Nao disponiveis para consulta
 
 **Resultado esperado**
 
-Rejeitar por CRM duplicado.
+Especificacao em aberto para comportamento.
 
 **Leitura de negocio**
 
-Este caso protege a integridade da base e evita conflitos de identificacao ou cadastro duplicado.
+Este caso deixa visivel uma lacuna de especificacao e ajuda a orientar um refinamento futuro do requisito.
 
 **Cenario em Gherkin**
 
-- Dado que o solicitante possui perfil ADMIN
-- Quando informa CRM ja utilizado por outro medico
-- Entao o sistema deve rejeitar a atualizacao
+- Dado que nao ha sintomas disponiveis para calcular prioridade
+- Quando a consulta e realizada
+- Entao a especificacao precisa ser esclarecida antes de concluir a decisao esperada
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como editar um medico deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como visualizar a prioridade calculada da triagem deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

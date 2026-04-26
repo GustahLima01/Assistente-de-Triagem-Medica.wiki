@@ -1,17 +1,17 @@
-**Relacionado ao:** RF02  
+**Relacionado ao:** RF01  
 **Objetivo:** controlar acesso ao sistema e garantir que cada perfil utilize apenas as funcionalidades permitidas.  
-**Dependencias para iniciar:** Epico 1.
+**Dependencias para iniciar:** nenhuma.
 
 ## User Stories
 
 | ID | User Story | Prioridade |
 |:--:|---|:--:|
-| US05 | Como administrador da clinica, eu quero cadastrar um usuario da clinica para conceder acesso ao sistema. | Alta |
-| US06 | Como usuario da clinica, eu quero fazer login no sistema para acessar as funcionalidades permitidas ao meu perfil. | Alta |
-| US07 | Como administrador da clinica, eu quero editar um usuario da clinica para manter seus dados e perfil atualizados. | Media |
-| US08 | Como administrador da clinica, eu quero excluir ou inativar um usuario da clinica para remover acessos indevidos. | Media |
+| US01 | Como administrador da clinica, eu quero cadastrar um usuario da clinica para conceder acesso ao sistema. | Alta |
+| US02 | Como usuario da clinica, eu quero fazer login no sistema para acessar as funcionalidades permitidas ao meu perfil. | Alta |
+| US03 | Como administrador da clinica, eu quero editar um usuario da clinica para manter seus dados e perfil atualizados. | Media |
+| US04 | Como administrador da clinica, eu quero excluir ou inativar um usuario da clinica para remover acessos indevidos. | Media |
 
-## User story - US05
+## User story - US01
 
 - Regras de negocio
   - RN12. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de usuarios.
@@ -24,7 +24,7 @@
   - Dado usuario autenticado sem perfil `ADMIN`, quando tentar cadastrar usuario, entao a API deve negar acesso.
   - Dado email ja existente, quando tentar cadastrar novo usuario, entao a API deve rejeitar por duplicidade.
 
-## User story - US06
+## User story - US02
 
 - Regras de negocio
   - RN18. Usuario inativo nao pode autenticar no sistema.
@@ -33,7 +33,7 @@
   - Dado credenciais validas e usuario ativo, quando realizar login, entao um token JWT valido deve ser retornado.
   - Dado usuario inativo, quando realizar login, entao a autenticacao deve ser negada.
 
-## User story - US07
+## User story - US03
 
 - Regras de negocio
   - RN12. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de usuarios.
@@ -45,7 +45,7 @@
   - Dado usuario `ADMIN`, quando atualizar dados validos de um usuario existente, entao a alteracao deve ser persistida.
   - Dado tentativa de atualizar email para um email ja cadastrado, entao a API deve rejeitar.
 
-## User story - US08
+## User story - US04
 
 - Regras de negocio
   - RN12. Apenas usuarios com perfil `ADMIN` podem acessar o gerenciamento de usuarios.

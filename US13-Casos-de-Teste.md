@@ -1,12 +1,12 @@
-# US13 - Cadastrar sintomas
+# US13 - Cadastrar um medico
 
 ## Referencias
 
-- [Epico 4 - Gerenciamento de Sintomas](Epico-4-Gerenciamento-de-Sintomas)
+- [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)
 
 ## Visao geral
 
-Esta user story valida cadastrar sintomas com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida cadastrar um medico com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Criar sintoma
+### CT01 - Criar medico
 
 **Objetivo**
 
@@ -25,12 +25,11 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US1
 
 - Perfil solicitante: ADMIN
 - Campos obrigatorios: Completos
-- Severidade: LOW MEDIUM HIGH CRITICAL
-- Especialidade: Informada
+- CRM: Unico
 
 **Resultado esperado**
 
-Criar sintoma.
+Criar medico.
 
 **Leitura de negocio**
 
@@ -39,8 +38,8 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando informa name, severity valida e specialty preenchida
-- Entao o sistema deve criar o sintoma
+- Quando informa name, crm e specialty com CRM unico
+- Entao o sistema deve criar o medico
 
 ### CT02 - Rejeitar por falta de permissao
 
@@ -52,8 +51,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct02 para a US1
 
 - Perfil solicitante: Nao ADMIN
 - Campos obrigatorios: Completos
-- Severidade: LOW MEDIUM HIGH CRITICAL
-- Especialidade: Informada
+- CRM: Unico
 
 **Resultado esperado**
 
@@ -66,7 +64,7 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 **Cenario em Gherkin**
 
 - Dado que o solicitante nao possui perfil ADMIN
-- Quando tenta cadastrar um sintoma
+- Quando tenta cadastrar um medico
 - Entao o sistema deve rejeitar a operacao
 
 ### CT03 - Rejeitar por obrigatoriedade
@@ -79,8 +77,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct03 para a US1
 
 - Perfil solicitante: ADMIN
 - Campos obrigatorios: Incompletos
-- Severidade: LOW MEDIUM HIGH CRITICAL
-- Especialidade: Informada
+- CRM: Unico
 
 **Resultado esperado**
 
@@ -93,10 +90,10 @@ Este caso preserva a qualidade cadastral e reduz falhas operacionais causadas po
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando envia o cadastro sem todos os campos obrigatorios
+- Quando envia cadastro sem todos os campos obrigatorios
 - Entao o sistema deve rejeitar a criacao
 
-### CT04 - Rejeitar por severidade invalida
+### CT04 - Rejeitar por CRM duplicado
 
 **Objetivo**
 
@@ -106,53 +103,25 @@ Validar que o sistema executa corretamente o cenario previsto em ct04 para a US1
 
 - Perfil solicitante: ADMIN
 - Campos obrigatorios: Completos
-- Severidade: Fora do dominio
-- Especialidade: Informada
+- CRM: Duplicado
 
 **Resultado esperado**
 
-Rejeitar por severidade invalida.
+Rejeitar por CRM duplicado.
 
 **Leitura de negocio**
 
-Este caso reduz inconsistencias de entrada e ajuda a garantir previsibilidade no comportamento da API.
+Este caso protege a integridade da base e evita conflitos de identificacao ou cadastro duplicado.
 
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando informa severidade fora de LOW, MEDIUM, HIGH ou CRITICAL
-- Entao o sistema deve rejeitar a criacao
-
-### CT05 - Rejeitar por falta de especialidade
-
-**Objetivo**
-
-Validar que o sistema executa corretamente o cenario previsto em ct05 para a US13.
-
-**Cenario resumido**
-
-- Perfil solicitante: ADMIN
-- Campos obrigatorios: Completos
-- Severidade: LOW MEDIUM HIGH CRITICAL
-- Especialidade: Ausente
-
-**Resultado esperado**
-
-Rejeitar por falta de especialidade.
-
-**Leitura de negocio**
-
-Este caso representa o comportamento esperado do produto quando as regras definidas para a user story sao atendidas.
-
-**Cenario em Gherkin**
-
-- Dado que o solicitante possui perfil ADMIN
-- Quando nao associa o sintoma a uma especialidade
+- Quando informa CRM ja existente no sistema
 - Entao o sistema deve rejeitar a criacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como cadastrar sintomas deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como cadastrar um medico deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

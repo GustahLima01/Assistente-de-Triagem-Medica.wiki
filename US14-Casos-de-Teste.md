@@ -1,12 +1,12 @@
-# US14 - Listar e consultar sintomas cadastrados
+# US14 - Listar e consultar medicos cadastrados
 
 ## Referencias
 
-- [Epico 4 - Gerenciamento de Sintomas](Epico-4-Gerenciamento-de-Sintomas)
+- [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)
 
 ## Visao geral
 
-Esta user story valida listar e consultar sintomas cadastrados com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida listar e consultar medicos cadastrados com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,7 +15,7 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Permitir consulta de sintomas
+### CT01 - Permitir consulta de medicos
 
 **Objetivo**
 
@@ -27,7 +27,7 @@ Validar que o sistema executa corretamente o cenario previsto em ct01 para a US1
 
 **Resultado esperado**
 
-Permitir consulta de sintomas.
+Permitir consulta de medicos.
 
 **Leitura de negocio**
 
@@ -36,7 +36,7 @@ Este caso representa o comportamento esperado do produto quando as regras defini
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando solicita a listagem ou consulta de sintomas
+- Quando solicita a listagem ou consulta de medicos
 - Entao o sistema deve permitir a operacao
 
 ### CT02 - Rejeitar consulta
@@ -60,12 +60,12 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 **Cenario em Gherkin**
 
 - Dado que o solicitante nao possui perfil ADMIN
-- Quando solicita a listagem ou consulta de sintomas
+- Quando solicita a listagem ou consulta de medicos
 - Entao o sistema deve rejeitar a operacao
 
 ## Resumo executivo
 
-Os casos desta user story demonstram, de forma objetiva, como listar e consultar sintomas cadastrados deve se comportar em cenarios de sucesso e de excecao.
+Os casos desta user story demonstram, de forma objetiva, como listar e consultar medicos cadastrados deve se comportar em cenarios de sucesso e de excecao.
 
 - cobertura do fluxo principal da funcionalidade
 - validacao das principais regras de negocio

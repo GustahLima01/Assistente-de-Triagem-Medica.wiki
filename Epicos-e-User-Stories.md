@@ -8,10 +8,9 @@ Esta pagina centraliza a navegacao do backlog em nivel de epico. Cada epico poss
 
 ## Sequencia recomendada de desenvolvimento
 
-1. [Epico 1 - Base Tecnica da API REST](Epico-1-Base-Tecnica-da-API-REST)
-2. [Epico 2 - Gerenciamento de Usuarios da Clinica](Epico-2-Gerenciamento-de-Usuarios-da-Clinica)
-3. [Epico 3 - Gerenciamento de Pacientes](Epico-3-Gerenciamento-de-Pacientes)
-4. [Epico 4 - Gerenciamento de Sintomas](Epico-4-Gerenciamento-de-Sintomas)
-5. [Epico 5 - Gerenciamento de Medicos](Epico-5-Gerenciamento-de-Medicos)
-6. [Epico 6 - Triagem e Sugestao de Especialidade](Epico-6-Triagem-e-Sugestao-de-Especialidade)
-7. [Epico 7 - Agendamento de Consulta Medica](Epico-7-Agendamento-de-Consulta-Medica)
+1. [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)
+2. [Epico 2 - Gerenciamento de Pacientes](Epico-2-Gerenciamento-de-Pacientes)
+3. [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)
+4. [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)
+5. [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)
+6. [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)
