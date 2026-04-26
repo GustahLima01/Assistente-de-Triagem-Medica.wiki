@@ -63,6 +63,54 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 - Quando solicita a listagem ou consulta de medicos
 - Entao o sistema deve rejeitar a operacao
 
+### CT03 - Retornar apenas medicos disponiveis para encaminhamento e agenda
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct03 para a US14.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN
+
+**Resultado esperado**
+
+Retornar apenas medicos ativos e disponiveis.
+
+**Leitura de negocio**
+
+Este caso assegura que a base consultada para encaminhamento e agendamento nao inclua profissionais indisponiveis.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN
+- Quando solicita a listagem de medicos
+- Entao o sistema deve retornar apenas medicos disponiveis para encaminhamento e agenda
+
+### CT04 - Retornar nao encontrado ao consultar medico inexistente por identificador
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct04 para a US14.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN
+
+**Resultado esperado**
+
+Retornar nao encontrado para o identificador consultado.
+
+**Leitura de negocio**
+
+Este caso reduz risco de interpretacao incorreta da disponibilidade medica cadastrada.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN
+- Quando consulta um medico por identificador inexistente
+- Entao o sistema deve retornar nao encontrado
+
 ## Resumo executivo
 
 Os casos desta user story demonstram, de forma objetiva, como listar e consultar medicos cadastrados deve se comportar em cenarios de sucesso e de excecao.

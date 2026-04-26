@@ -63,6 +63,54 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 - Quando solicita a listagem ou consulta de sintomas
 - Entao o sistema deve rejeitar a operacao
 
+### CT03 - Retornar apenas a base de sintomas disponivel para triagem
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct03 para a US10.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN
+
+**Resultado esperado**
+
+Retornar apenas sintomas ativos e disponiveis para triagem.
+
+**Leitura de negocio**
+
+Este caso assegura que a base consultada pelo usuario administrativo permaneca confiavel para os fluxos clinicos posteriores.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN
+- Quando solicita a listagem de sintomas
+- Entao o sistema deve retornar apenas sintomas disponiveis para triagem
+
+### CT04 - Retornar nao encontrado ao consultar sintoma inexistente por identificador
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct04 para a US10.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN
+
+**Resultado esperado**
+
+Retornar nao encontrado para o identificador consultado.
+
+**Leitura de negocio**
+
+Este caso evita que consultas invalidas sejam interpretadas como base clinica vazia ou inconsistente.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN
+- Quando consulta um sintoma por identificador inexistente
+- Entao o sistema deve retornar nao encontrado
+
 ## Resumo executivo
 
 Os casos desta user story demonstram, de forma objetiva, como listar e consultar sintomas cadastrados deve se comportar em cenarios de sucesso e de excecao.

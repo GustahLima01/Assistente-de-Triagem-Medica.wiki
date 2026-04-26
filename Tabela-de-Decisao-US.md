@@ -150,10 +150,11 @@
 
 ## US06 - Listar e consultar pacientes cadastrados
 
-| Entrada | Particoes | US06-CT01 | US06-CT02 |
-|---|---|---|---|
-| Perfil solicitante | ADMIN ou RECEPTIONIST / Outro | ADMIN ou RECEPTIONIST | Outro |
-| Decisao |  | Permitir consulta de pacientes | Rejeitar consulta |
+| Entrada | Particoes | US06-CT01 | US06-CT02 | US06-CT03 | US06-CT04 |
+|---|---|---|---|---|---|
+| Perfil solicitante | ADMIN ou RECEPTIONIST / Outro | ADMIN ou RECEPTIONIST | Outro | ADMIN ou RECEPTIONIST | ADMIN ou RECEPTIONIST |
+| Tipo de consulta | Listagem ou consulta autorizada / Consulta com filtro / Consulta por ID inexistente | Listagem ou consulta autorizada | Listagem ou consulta autorizada | Consulta com filtro | Consulta por ID inexistente |
+| Decisao |  | Permitir consulta de pacientes | Rejeitar consulta | Retornar apenas registros compativeis com o filtro aplicado | Retornar nao encontrado |
 
 **Gherkin**
 
@@ -165,6 +166,14 @@
   - Dado que o solicitante nao possui perfil autorizado
   - Quando solicita a listagem ou consulta de pacientes
   - Entao o sistema deve rejeitar a operacao
+- **US06-CT03**
+  - Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+  - Quando consulta pacientes com filtro valido
+  - Entao o sistema deve retornar apenas os pacientes compativeis com o filtro aplicado
+- **US06-CT04**
+  - Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+  - Quando consulta um paciente por identificador inexistente
+  - Entao o sistema deve retornar nao encontrado
 
 ## US07 - Editar um paciente
 
@@ -250,10 +259,11 @@
 
 ## US10 - Listar e consultar sintomas cadastrados
 
-| Entrada | Particoes | US10-CT01 | US10-CT02 |
-|---|---|---|---|
-| Perfil solicitante | ADMIN / Nao ADMIN | ADMIN | Nao ADMIN |
-| Decisao |  | Permitir consulta de sintomas | Rejeitar consulta |
+| Entrada | Particoes | US10-CT01 | US10-CT02 | US10-CT03 | US10-CT04 |
+|---|---|---|---|---|---|
+| Perfil solicitante | ADMIN / Nao ADMIN | ADMIN | Nao ADMIN | ADMIN | ADMIN |
+| Tipo de consulta | Listagem ou consulta autorizada / Listagem da base disponivel / Consulta por ID inexistente | Listagem ou consulta autorizada | Listagem ou consulta autorizada | Listagem da base disponivel | Consulta por ID inexistente |
+| Decisao |  | Permitir consulta de sintomas | Rejeitar consulta | Retornar apenas sintomas disponiveis para triagem | Retornar nao encontrado |
 
 **Gherkin**
 
@@ -265,6 +275,14 @@
   - Dado que o solicitante nao possui perfil ADMIN
   - Quando solicita a listagem ou consulta de sintomas
   - Entao o sistema deve rejeitar a operacao
+- **US10-CT03**
+  - Dado que o solicitante possui perfil ADMIN
+  - Quando solicita a listagem de sintomas
+  - Entao o sistema deve retornar apenas sintomas disponiveis para triagem
+- **US10-CT04**
+  - Dado que o solicitante possui perfil ADMIN
+  - Quando consulta um sintoma por identificador inexistente
+  - Entao o sistema deve retornar nao encontrado
 
 ## US11 - Editar um sintoma
 
@@ -344,10 +362,11 @@
 
 ## US14 - Listar e consultar medicos cadastrados
 
-| Entrada | Particoes | US14-CT01 | US14-CT02 |
-|---|---|---|---|
-| Perfil solicitante | ADMIN / Nao ADMIN | ADMIN | Nao ADMIN |
-| Decisao |  | Permitir consulta de medicos | Rejeitar consulta |
+| Entrada | Particoes | US14-CT01 | US14-CT02 | US14-CT03 | US14-CT04 |
+|---|---|---|---|---|---|
+| Perfil solicitante | ADMIN / Nao ADMIN | ADMIN | Nao ADMIN | ADMIN | ADMIN |
+| Tipo de consulta | Listagem ou consulta autorizada / Listagem da base disponivel / Consulta por ID inexistente | Listagem ou consulta autorizada | Listagem ou consulta autorizada | Listagem da base disponivel | Consulta por ID inexistente |
+| Decisao |  | Permitir consulta de medicos | Rejeitar consulta | Retornar apenas medicos disponiveis | Retornar nao encontrado |
 
 **Gherkin**
 
@@ -359,6 +378,14 @@
   - Dado que o solicitante nao possui perfil ADMIN
   - Quando solicita a listagem ou consulta de medicos
   - Entao o sistema deve rejeitar a operacao
+- **US14-CT03**
+  - Dado que o solicitante possui perfil ADMIN
+  - Quando solicita a listagem de medicos
+  - Entao o sistema deve retornar apenas medicos disponiveis para encaminhamento e agenda
+- **US14-CT04**
+  - Dado que o solicitante possui perfil ADMIN
+  - Quando consulta um medico por identificador inexistente
+  - Entao o sistema deve retornar nao encontrado
 
 ## US15 - Editar um medico
 
@@ -489,11 +516,11 @@
 
 ## US20 - Registrar o resultado consolidado da triagem
 
-| Entrada | Particoes | US20-CT01 | US20-CT02 |
-|---|---|---|---|
-| Perfil solicitante | ADMIN ou RECEPTIONIST / Outro | ADMIN ou RECEPTIONIST | Outro |
-| Resultado consolidado | Completo com especialidade prioridade sintomas e usuario / Incompleto | Completo com especialidade prioridade sintomas e usuario | Completo com especialidade prioridade sintomas e usuario |
-| Decisao |  | Persistir resultado consolidado da triagem | Rejeitar por falta de permissao |
+| Entrada | Particoes | US20-CT01 | US20-CT02 | US20-CT03 |
+|---|---|---|---|---|
+| Perfil solicitante | ADMIN ou RECEPTIONIST / Outro | ADMIN ou RECEPTIONIST | Outro | ADMIN ou RECEPTIONIST |
+| Resultado consolidado | Completo com especialidade prioridade sintomas e usuario / Incompleto | Completo com especialidade prioridade sintomas e usuario | Completo com especialidade prioridade sintomas e usuario | Incompleto |
+| Decisao |  | Persistir resultado consolidado da triagem | Rejeitar por falta de permissao | Rejeitar gravacao |
 
 **Gherkin**
 
@@ -505,6 +532,10 @@
   - Dado que o solicitante nao possui perfil autorizado
   - Quando tenta registrar o resultado consolidado da triagem
   - Entao o sistema deve rejeitar a operacao
+- **US20-CT03**
+  - Dado que o solicitante possui perfil autorizado para triagens
+  - Quando tenta registrar o resultado consolidado sem especialidade sugerida, prioridade, sintomas considerados ou usuario responsavel
+  - Entao o sistema deve rejeitar a gravacao
 
 ---
 
@@ -599,10 +630,11 @@
 
 ## US24 - Consultar os agendamentos realizados
 
-| Entrada | Particoes | US24-CT01 | US24-CT02 |
-|---|---|---|---|
-| Perfil solicitante | ADMIN ou RECEPTIONIST / Outro | ADMIN ou RECEPTIONIST | Outro |
-| Decisao |  | Permitir consulta de agendamentos | Rejeitar consulta |
+| Entrada | Particoes | US24-CT01 | US24-CT02 | US24-CT03 | US24-CT04 |
+|---|---|---|---|---|---|
+| Perfil solicitante | ADMIN ou RECEPTIONIST / Outro | ADMIN ou RECEPTIONIST | Outro | ADMIN ou RECEPTIONIST | ADMIN ou RECEPTIONIST |
+| Tipo de consulta | Listagem ou consulta autorizada / Consulta com filtro / Consulta por ID inexistente | Listagem ou consulta autorizada | Listagem ou consulta autorizada | Consulta com filtro | Consulta por ID inexistente |
+| Decisao |  | Permitir consulta de agendamentos | Rejeitar consulta | Retornar apenas agendamentos compativeis com o filtro aplicado | Retornar nao encontrado |
 
 **Gherkin**
 
@@ -614,6 +646,14 @@
   - Dado que o solicitante nao possui perfil autorizado
   - Quando solicita a listagem ou consulta de agendamentos
   - Entao o sistema deve rejeitar a operacao
+- **US24-CT03**
+  - Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+  - Quando consulta agendamentos com filtro valido
+  - Entao o sistema deve retornar apenas os agendamentos compativeis com o filtro aplicado
+- **US24-CT04**
+  - Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+  - Quando consulta um agendamento por identificador inexistente
+  - Entao o sistema deve retornar nao encontrado
 
 ---
 

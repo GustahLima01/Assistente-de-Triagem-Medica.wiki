@@ -63,6 +63,54 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 - Quando solicita a listagem ou consulta de agendamentos
 - Entao o sistema deve rejeitar a operacao
 
+### CT03 - Aplicar filtros na consulta de agendamentos
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct03 para a US24.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+
+**Resultado esperado**
+
+Retornar somente os agendamentos que atendem ao filtro aplicado.
+
+**Leitura de negocio**
+
+Este caso assegura visibilidade operacional da agenda conforme a necessidade de consulta do atendimento.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+- Quando consulta agendamentos com filtro valido
+- Entao o sistema deve retornar apenas os agendamentos compativeis com o filtro aplicado
+
+### CT04 - Retornar nao encontrado ao consultar agendamento inexistente por identificador
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct04 para a US24.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+
+**Resultado esperado**
+
+Retornar nao encontrado para o identificador consultado.
+
+**Leitura de negocio**
+
+Este caso evita leitura incorreta da agenda e melhora a confiabilidade da consulta de atendimento.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+- Quando consulta um agendamento por identificador inexistente
+- Entao o sistema deve retornar nao encontrado
+
 ## Resumo executivo
 
 Os casos desta user story demonstram, de forma objetiva, como consultar os agendamentos realizados deve se comportar em cenarios de sucesso e de excecao.

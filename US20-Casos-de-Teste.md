@@ -65,6 +65,31 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 - Quando tenta registrar o resultado consolidado da triagem
 - Entao o sistema deve rejeitar a operacao
 
+### CT03 - Rejeitar gravacao do resultado consolidado sem dados essenciais da triagem
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct03 para a US20.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+- Resultado consolidado: Incompleto
+
+**Resultado esperado**
+
+Rejeitar a gravacao quando faltarem dados essenciais da triagem.
+
+**Leitura de negocio**
+
+Este caso protege o historico clinico contra registros incompletos que comprometam rastreabilidade e encaminhamento.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil autorizado para triagens
+- Quando tenta registrar o resultado consolidado sem especialidade sugerida, prioridade, sintomas considerados ou usuario responsavel
+- Entao o sistema deve rejeitar a gravacao
+
 ## Resumo executivo
 
 Os casos desta user story demonstram, de forma objetiva, como registrar o resultado consolidado da triagem deve se comportar em cenarios de sucesso e de excecao.

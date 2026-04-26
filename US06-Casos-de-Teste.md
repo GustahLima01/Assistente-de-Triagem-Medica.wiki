@@ -63,6 +63,54 @@ Este caso reforca o controle de acesso e evidencia que apenas os perfis corretos
 - Quando solicita a listagem ou consulta de pacientes
 - Entao o sistema deve rejeitar a operacao
 
+### CT03 - Aplicar filtros na consulta de pacientes
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct03 para a US06.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+
+**Resultado esperado**
+
+Retornar somente os registros que atendem ao filtro aplicado.
+
+**Leitura de negocio**
+
+Este caso assegura que a consulta apoie a localizacao rapida do paciente no fluxo operacional da clinica.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+- Quando consulta pacientes com filtro valido
+- Entao o sistema deve retornar apenas os pacientes compativeis com o filtro aplicado
+
+### CT04 - Retornar nao encontrado ao consultar paciente inexistente por identificador
+
+**Objetivo**
+
+Validar que o sistema executa corretamente o cenario previsto em ct04 para a US06.
+
+**Cenario resumido**
+
+- Perfil solicitante: ADMIN ou RECEPTIONIST
+
+**Resultado esperado**
+
+Retornar nao encontrado para o identificador consultado.
+
+**Leitura de negocio**
+
+Este caso evita ambiguidades na consulta e preserva a confiabilidade da busca por cadastro.
+
+**Cenario em Gherkin**
+
+- Dado que o solicitante possui perfil ADMIN ou RECEPTIONIST
+- Quando consulta um paciente por identificador inexistente
+- Entao o sistema deve retornar nao encontrado
+
 ## Resumo executivo
 
 Os casos desta user story demonstram, de forma objetiva, como listar e consultar pacientes cadastrados deve se comportar em cenarios de sucesso e de excecao.
