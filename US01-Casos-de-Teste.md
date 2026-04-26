@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 1 - Base Tecnica da API REST](Epico-1-Base-Tecnica-da-API-REST)
-- [Tabela de Decisao das User Stories](Tabela-de-Decisao-US)
 - [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
@@ -17,7 +16,7 @@ O foco dos testes e garantir que:
 
 ## Casos de teste
 
-### US01-CT01 - Permitir acesso a rota protegida com token Bearer valido
+### CT01 - Permitir acesso a rota protegida com token Bearer valido
 
 **Objetivo**
 
@@ -37,7 +36,7 @@ O acesso ao recurso protegido deve ser permitido.
 
 Este caso demonstra que o consumidor autenticado consegue usar a API dentro do fluxo esperado, sem friccao indevida.
 
-### US01-CT02 - Rejeitar acesso a rota protegida sem token Bearer valido
+### CT02 - Rejeitar acesso a rota protegida sem token Bearer valido
 
 **Objetivo**
 
@@ -57,7 +56,7 @@ O acesso deve ser rejeitado por falha de autenticacao.
 
 Este caso reforca a confiabilidade minima esperada para um sistema com dados sensiveis, impedindo acesso sem credenciais validas.
 
-### US01-CT03 - Permitir acesso sem autenticacao nas rotas publicas de excecao
+### CT03 - Permitir acesso sem autenticacao nas rotas publicas de excecao
 
 **Objetivo**
 
