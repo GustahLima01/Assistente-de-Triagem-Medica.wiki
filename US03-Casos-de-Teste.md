@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 1 - Base Tecnica da API REST](Epico-1-Base-Tecnica-da-API-REST)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 

@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 2 - Gerenciamento de Usuarios da Clinica](Epico-2-Gerenciamento-de-Usuarios-da-Clinica)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 

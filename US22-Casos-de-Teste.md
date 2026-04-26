@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 6 - Triagem e Sugestao de Especialidade](Epico-6-Triagem-e-Sugestao-de-Especialidade)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 

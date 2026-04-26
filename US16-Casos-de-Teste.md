@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 4 - Gerenciamento de Sintomas](Epico-4-Gerenciamento-de-Sintomas)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 

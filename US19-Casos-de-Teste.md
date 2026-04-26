@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 5 - Gerenciamento de Medicos](Epico-5-Gerenciamento-de-Medicos)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 

@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 3 - Gerenciamento de Pacientes](Epico-3-Gerenciamento-de-Pacientes)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 

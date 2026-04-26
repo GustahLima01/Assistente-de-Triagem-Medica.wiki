@@ -3,7 +3,6 @@
 ## Referencias
 
 - [Epico 7 - Agendamento de Consulta Medica](Epico-7-Agendamento-de-Consulta-Medica)
-- [Casos de Teste](Casos-de-Teste)
 
 ## Visao geral
 
