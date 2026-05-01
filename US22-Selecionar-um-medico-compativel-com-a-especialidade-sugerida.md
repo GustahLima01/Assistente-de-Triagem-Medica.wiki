@@ -1,5 +1,3 @@
-# US22 - Selecionar um medico compativel com a especialidade sugerida
-
 ## Referencias
 
 - [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)

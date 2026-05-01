@@ -1,5 +1,3 @@
-# US06 - Listar e consultar pacientes cadastrados
-
 ## Referencias
 
 - [Epico 2 - Gerenciamento de Pacientes](Epico-2-Gerenciamento-de-Pacientes)

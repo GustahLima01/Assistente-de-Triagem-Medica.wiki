@@ -1,5 +1,3 @@
-# US02 - Fazer login no sistema
-
 ## Referencias
 
 - [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)

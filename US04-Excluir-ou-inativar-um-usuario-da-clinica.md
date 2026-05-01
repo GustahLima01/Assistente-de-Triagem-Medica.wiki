@@ -1,12 +1,10 @@
-# US16 - Excluir ou inativar um medico
-
 ## Referencias
 
-- [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)
+- [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)
 
 ## Visao geral
 
-Esta user story valida excluir ou inativar um medico com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
+Esta user story valida excluir ou inativar um usuario da clinica com foco em comportamento esperado, protecoes de regra de negocio e consistencia operacional.
 O objetivo dos testes e garantir que:
 
 - o fluxo principal funcione conforme o esperado
@@ -15,18 +13,18 @@ O objetivo dos testes e garantir que:
 
 ## Casos de teste
 
-### CT01 - Marcar medico como inativo e impedir novo agendamento
+### CT01 - Marcar usuario como inativo sem remocao fisica
 
 **Cenario em Gherkin**
 
 - Dado que o solicitante possui perfil ADMIN
-- Quando solicita a exclusao de um medico
-- Entao o sistema deve inativar o medico e impedir novos agendamentos para ele
+- Quando solicita a exclusao de um usuario
+- Entao o sistema deve realizar exclusao logica marcando o usuario como inativo
 
 ### CT02 - Rejeitar operacao
 
 **Cenario em Gherkin**
 
 - Dado que o solicitante nao possui perfil ADMIN
-- Quando tenta excluir um medico
+- Quando tenta excluir um usuario
 - Entao o sistema deve rejeitar a operacao

@@ -1,5 +1,3 @@
-# US18 - Consultar a especialidade sugerida
-
 ## Referencias
 
 - [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)

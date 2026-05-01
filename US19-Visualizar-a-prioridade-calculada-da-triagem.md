@@ -1,5 +1,3 @@
-# US19 - Visualizar a prioridade calculada da triagem
-
 ## Referencias
 
 - [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)

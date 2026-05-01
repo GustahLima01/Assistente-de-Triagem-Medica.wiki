@@ -1,5 +1,3 @@
-# US07 - Editar um paciente
-
 ## Referencias
 
 - [Epico 2 - Gerenciamento de Pacientes](Epico-2-Gerenciamento-de-Pacientes)

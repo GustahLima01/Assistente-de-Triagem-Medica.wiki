@@ -1,5 +1,3 @@
-# US21 - Agendar uma consulta para o paciente
-
 ## Referencias
 
 - [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)

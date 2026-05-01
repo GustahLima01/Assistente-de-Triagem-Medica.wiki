@@ -1,5 +1,3 @@
-# US13 - Cadastrar um medico
-
 ## Referencias
 
 - [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)

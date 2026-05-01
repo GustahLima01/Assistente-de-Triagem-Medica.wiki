@@ -1,5 +1,3 @@
-# US12 - Excluir ou inativar um sintoma
-
 ## Referencias
 
 - [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)

@@ -1,5 +1,3 @@
-# US24 - Consultar os agendamentos realizados
-
 ## Referencias
 
 - [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)

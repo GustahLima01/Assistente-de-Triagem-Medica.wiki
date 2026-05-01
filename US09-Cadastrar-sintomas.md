@@ -1,5 +1,3 @@
-# US09 - Cadastrar sintomas
-
 ## Referencias
 
 - [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)

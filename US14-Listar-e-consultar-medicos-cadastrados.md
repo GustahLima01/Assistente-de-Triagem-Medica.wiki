@@ -1,5 +1,3 @@
-# US14 - Listar e consultar medicos cadastrados
-
 ## Referencias
 
 - [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)

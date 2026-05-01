@@ -1,5 +1,3 @@
-# US23 - Validar conflito de horarios no agendamento
-
 ## Referencias
 
 - [Epico 6 - Agendamento de Consulta Medica](Epico-6-Agendamento-de-Consulta-Medica)

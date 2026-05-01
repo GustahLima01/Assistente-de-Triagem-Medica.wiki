@@ -1,5 +1,3 @@
-# US05 - Cadastrar um paciente
-
 ## Referencias
 
 - [Epico 2 - Gerenciamento de Pacientes](Epico-2-Gerenciamento-de-Pacientes)

@@ -1,5 +1,3 @@
-# US15 - Editar um medico
-
 ## Referencias
 
 - [Epico 4 - Gerenciamento de Medicos](Epico-4-Gerenciamento-de-Medicos)

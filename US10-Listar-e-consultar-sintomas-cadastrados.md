@@ -1,5 +1,3 @@
-# US10 - Listar e consultar sintomas cadastrados
-
 ## Referencias
 
 - [Epico 3 - Gerenciamento de Sintomas](Epico-3-Gerenciamento-de-Sintomas)

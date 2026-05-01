@@ -1,5 +1,3 @@
-# US17 - Registrar os sintomas informados por um paciente
-
 ## Referencias
 
 - [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)

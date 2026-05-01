@@ -1,5 +1,3 @@
-# US20 - Registrar o resultado consolidado da triagem
-
 ## Referencias
 
 - [Epico 5 - Triagem e Sugestao de Especialidade](Epico-5-Triagem-e-Sugestao-de-Especialidade)

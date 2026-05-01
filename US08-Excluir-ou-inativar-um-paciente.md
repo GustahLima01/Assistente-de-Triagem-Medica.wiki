@@ -1,5 +1,3 @@
-# US08 - Excluir ou inativar um paciente
-
 ## Referencias
 
 - [Epico 2 - Gerenciamento de Pacientes](Epico-2-Gerenciamento-de-Pacientes)

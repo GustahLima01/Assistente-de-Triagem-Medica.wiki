@@ -1,5 +1,3 @@
-# US01 - Cadastrar um usuario da clinica
-
 ## Referencias
 
 - [Epico 1 - Gerenciamento de Usuarios da Clinica](Epico-1-Gerenciamento-de-Usuarios-da-Clinica)
