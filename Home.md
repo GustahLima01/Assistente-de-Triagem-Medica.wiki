@@ -63,6 +63,4 @@ O Assistente de Triagem Medica foi concebido para apoiar o atendimento inicial d
     - [US24 - Consultar os agendamentos realizados](US24-Consultar-os-agendamentos-realizados)
     - [US25 - Editar ou reagendar uma consulta](US25-Editar-ou-reagendar-uma-consulta)
     - [US26 - Cancelar uma consulta](US26-Cancelar-uma-consulta)
-## Objetivo da Wiki
 
-Organizar a visao do produto, o fluxo principal e o backlog priorizado para a construcao evolutiva do MVP.
