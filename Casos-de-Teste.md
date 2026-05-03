@@ -42,3 +42,5 @@ O detalhamento dos cenarios modelados por tabela de decisao esta em [Tabela de D
 - [US22 - Selecionar um medico compativel com a especialidade sugerida](US22-Selecionar-um-medico-compativel-com-a-especialidade-sugerida)
 - [US23 - Validar conflito de horarios no agendamento](US23-Validar-conflito-de-horarios-no-agendamento)
 - [US24 - Consultar os agendamentos realizados](US24-Consultar-os-agendamentos-realizados)
+- [US25 - Editar ou reagendar uma consulta](US25-Editar-ou-reagendar-uma-consulta)
+- [US26 - Cancelar uma consulta](US26-Cancelar-uma-consulta)
