@@ -53,13 +53,6 @@ O objetivo dos testes e garantir que:
 - Quando o solicitante tenta editar seus dados
 - Entao o sistema deve rejeitar a edicao
 
-### CT06 - Rejeitar edicao por falta de permissao
-
-**Cenario em Gherkin**
-
-- Dado que o solicitante nao possui perfil autorizado
-- Quando tenta editar um agendamento
-- Entao o sistema deve rejeitar a operacao
 
 ### CT07 - Retornar nao encontrado ao editar agendamento inexistente
 
